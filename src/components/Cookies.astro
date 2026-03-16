@@ -1,0 +1,272 @@
+<!-- Banner de Cookies (Bootstrap 5.3) --><!-- Banner de Cookies Mejorado (Bootstrap 5.3) -->
+<div
+  id="cookieBanner"
+  class="position-fixed bottom-0 start-0 w-100 shadow-lg"
+  style="z-index: 9999; background: rgba(20, 20, 20, 0.92); backdrop-filter: blur(6px);"
+>
+  <div
+    class="container py-3 d-flex flex-column flex-md-row justify-content-between align-items-center gap-3"
+  >
+    <!-- ICONO + TEXTO -->
+    <div class="d-flex align-items-center gap-3">
+      <div
+        class="p-2 rounded-circle bg-light bg-opacity-10 d-flex align-items-center justify-content-center"
+        style="width: 52px; height: 52px;"
+      >
+        <img
+          src="/img/cookies.svg"
+          alt="cookie"
+          class="img-fluid"
+          style="width: 34px;"
+        />
+      </div>
+
+      <div>
+        <h5 class="mb-1 text-white fw-semibold">Consentimiento de Cookies</h5>
+        <p class="mb-0 small text-white-50">
+          Usamos cookies para analizar el tráfico, mejorar tu experiencia y
+          ofrecer contenido adaptado.
+        </p>
+      </div>
+    </div>
+
+    <!-- BOTONES -->
+    <div class="d-flex gap-2">
+      <button
+        id="acceptCookies"
+        class="btn btn-success btn-sm px-3 fw-semibold shadow-sm"
+      >
+        Aceptar
+      </button>
+
+      <button
+        id="rechazoCookies"
+        class="btn btn-outline-light btn-sm px-3 fw-semibold shadow-sm"
+      >
+        Rechazar
+      </button>
+
+      <button
+        id="opcionesBtn"
+        class="btn btn-secondary btn-sm px-3 fw-semibold shadow-sm"
+        data-bs-toggle="modal"
+        data-bs-target="#cookieSettingsModal"
+      >
+        Configurar
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Bootstrap 5.3 -->
+<div
+  class="modal fade"
+  id="cookieSettingsModal"
+  tabindex="-1"
+  aria-labelledby="cookieSettingsLabel"
+  aria-hidden="true"
+>
+  <div
+    class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"
+  >
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="cookieSettingsLabel">
+          Panel de configuración de cookies
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"
+        ></button>
+      </div>
+
+      <div class="modal-body">
+        <p class="text-muted">
+          En este panel puedes gestionar las cookies que utilizamos en nuestra
+          página web. Algunas son esenciales para el funcionamiento básico,
+          mientras que otras nos permiten mejorar tu experiencia, analizar el
+          uso del sitio o mostrar contenido relevante.
+        </p>
+
+        <!-- ACORDEÓN -->
+        <div class="accordion" id="cookieAccordion">
+          <!-- =========================== -->
+          <!-- SECCIÓN 1 -->
+          <!-- =========================== -->
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapsePersonalizacion"
+              >
+                Cookies de personalización
+              </button>
+            </h2>
+
+            <div
+              id="collapsePersonalizacion"
+              class="accordion-collapse collapse"
+              data-bs-parent="#cookieAccordion"
+            >
+              <div class="accordion-body">
+                <p>
+                  Estas cookies permiten que el sitio recuerde tus ajustes y
+                  preferencias, como el idioma, la región o el tipo de
+                  navegador. Son útiles para adaptar la experiencia a tu forma
+                  de navegar y mantener la coherencia visual entre páginas.
+                </p>
+                <p class="mb-3 text-muted small">
+                  <strong>Ejemplos:</strong> recordar selección de idioma, preferencias
+                  de accesibilidad, mantener configuraciones de interfaz, ajustar
+                  contenido según el dispositivo.
+                </p>
+
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="radio"
+                    name="cookiesPersonalizacion"
+                    value="Permitir"
+                  />
+                  <label class="form-check-label">Permitir</label>
+                </div>
+
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="radio"
+                    name="cookiesPersonalizacion"
+                    value="Rechazar"
+                  />
+                  <label class="form-check-label">Rechazar</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- =========================== -->
+          <!-- SECCIÓN 2 -->
+          <!-- =========================== -->
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseAnalitica"
+              >
+                Cookies de analítica y rendimiento
+              </button>
+            </h2>
+
+            <div
+              id="collapseAnalitica"
+              class="accordion-collapse collapse"
+              data-bs-parent="#cookieAccordion"
+            >
+              <div class="accordion-body">
+                <p>
+                  Estas cookies recopilan información anónima sobre cómo
+                  interactúas con la web, qué secciones visitas, cuánto tiempo
+                  permaneces, o si encuentras errores. Nos ayudan a mejorar la
+                  funcionalidad, optimizar el rendimiento y comprender cómo
+                  navegan los usuarios.
+                </p>
+                <p class="mb-3 text-muted small">
+                  <strong>Ejemplos:</strong> datos de Google Analytics, métricas
+                  de rendimiento, análisis de clics y navegación.
+                </p>
+
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="radio"
+                    name="cookiesAnalitica"
+                    value="Permitir"
+                  />
+                  <label class="form-check-label">Permitir</label>
+                </div>
+
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="radio"
+                    name="cookiesAnalitica"
+                    value="Rechazar"
+                  />
+                  <label class="form-check-label">Rechazar</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- =========================== -->
+          <!-- SECCIÓN 3 -->
+          <!-- =========================== -->
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapsePublicidad"
+              >
+                Cookies de publicidad personalizada
+              </button>
+            </h2>
+
+            <div
+              id="collapsePublicidad"
+              class="accordion-collapse collapse"
+              data-bs-parent="#cookieAccordion"
+            >
+              <div class="accordion-body">
+                <p>
+                  Estas cookies permiten mostrar anuncios adaptados a tus
+                  intereses en nuestro sitio o en plataformas externas. Se basan
+                  en tu actividad de navegación y en tu interacción con
+                  diferentes contenidos. Si las rechazas, verás publicidad
+                  genérica sin personalización.
+                </p>
+                <p class="mb-3 text-muted small">
+                  <strong>Ejemplos:</strong> anuncios segmentados, seguimiento en
+                  redes sociales, campañas personalizadas.
+                </p>
+
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="radio"
+                    name="cookiesPublicidad"
+                    value="Permitir"
+                  />
+                  <label class="form-check-label">Permitir</label>
+                </div>
+
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="radio"
+                    name="cookiesPublicidad"
+                    value="Rechazar"
+                  />
+                  <label class="form-check-label">Rechazar</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- FIN ACORDEÓN -->
+      </div>
+
+      <div class="modal-footer">
+        <button id="deacuerdoAll" class="btn btn-success">Permitir todas</button
+        >
+        <button id="rechazatAll" class="btn btn-danger">Rechazar todas</button>
+        <button id="confirmSettings" class="btn btn-primary"
+          >Confirmar ajustes</button
+        >
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,26 @@
+---
+import { routes } from "@/config/routes";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="Página No Encontrada"
+  description="Lo sentimos, la página que buscas no existe. Regresa al inicio o navega por nuestro sitio."
+>
+  <section>
+    <div class="cs_height_110 cs_height_lg_70"></div>
+    <div class="container">
+      <div class="cs_error_content">
+        <div class="cs_error_thumbnail">
+          <img src="/img/error_thumbnail.png" alt="Image" />
+        </div>
+        <h2 class="cs_error_heading">Lo sentimos</h2>
+        <p class="cs_error_subtitle">Esta pagina esta en construcción...</p>
+        <a href="index.html" class="cs_btn cs_style_1 cs_color_2">
+          <span>Volver a Inicio</span>
+        </a>
+      </div>
+    </div>
+    <div class="cs_height_120 cs_height_lg_80"></div>
+  </section>
+</Layout>

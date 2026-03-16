@@ -1,0 +1,218 @@
+---
+import { Image } from "astro:assets";
+import logoEU from "@/assets/Union_Europea.jpg";
+import logoRE from "@/assets/Resilencia.png";
+import logoEuFin from "@/assets/img/unio-eu-fin.png";
+import logoHacienda from "@/assets/img/ministerio-hacienda.png";
+import logoFondos from "@/assets/img/fondos-eu.png";
+import logoJunta from "@/assets/img/junta-andalucia.png";
+---
+
+<section class="subvencion">
+  <div class="container">
+    <!-- Logos -->
+    <div class="subvencion__logos">
+      <Image src={logoEuFin} alt="Cofinanciado por la Unión Europea" />
+      <Image src={logoHacienda} alt="Ministerio de Hacienda" />
+      <Image src={logoFondos} alt="Fondos Europeos" />
+      <Image src={logoJunta} alt="Junta de Andalucía" />
+    </div>
+
+    <!-- Texto legal -->
+    <div class="subvencion__texto">
+      <p>
+        <strong>EVOSTEM THERANOSTICS, S.L.</strong> ha sido beneficiaria de una subvención
+        cofinanciada por la Unión Europea, a través del Fondo Europeo de Desarrollo
+        Regional (FEDER), y la Administración de la Junta de Andalucía, a través de
+        la Consejería de Empleo, Empresa y Trabajo Autónomo, cuyo objetivo es mejorar
+        la competitividad y la digitalización del sector comercial en Andalucía.
+      </p>
+
+      <p>
+        El proyecto ha impulsado el proceso de transformación digital del
+        comercio online mediante la implantación de un software ERP, un software
+        CRM y un software de gestión de almacenes.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer
+  class="cs_footer cs_blue_bg cs_bg_filed cs_white_color"
+  data-src="/img/footer_bg.jpg"
+>
+  <div class="container">
+    <div class="cs_footer_row">
+      <div class="cs_footer_col">
+        <div class="cs_footer_highlight_col cs_accent_bg">
+          <div class="cs_footer_logo">
+            <img
+              style="background-color: white; padding: 5px; border-radius: 10px;"
+              src="/img/footer.png"
+              alt="Logo"
+            />
+          </div>
+          <ul class="cs_footer_contact cs_mp_0">
+            <li>
+              <i class="fa-regular fa-clock"></i>
+              Horario: <br />
+              Lunes - Viernes: 8.00h - 18.00h.
+            </li>
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              Paseo del Emperador Carlos V, 10, local 1, 18007 Granada, España
+            </li>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              614 47 86 34
+            </li>
+          </ul>
+          <div class="cs_social_btns cs_style_1">
+            <a href="#" class="cs_center"
+              ><i class="fa-brands fa-facebook-f"></i></a
+            >
+            <a href="#" class="cs_center"
+              ><i class="fa-brands fa-twitter"></i></a
+            >
+            <a href="#" class="cs_center"
+              ><i class="fa-brands fa-instagram"></i></a
+            >
+          </div>
+        </div>
+      </div>
+      <div class="cs_footer_col">
+        <div class="cs_footer_widget">
+          <h2 class="cs_footer_widget_title">Link de interes</h2>
+          <ul class="cs_footer_widget_nav_list cs_mp_0">
+            <li><a href="#">Investigación</a></li>
+            <li><a href="#">Quienes somos</a></li>
+            <li><a href="#">Prensa</a></li>
+            <li><a href="#">Equipo</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="cs_footer_col">
+        <div class="cs_footer_widget">
+          <h2 class="cs_footer_widget_title">Proyecto financiado</h2>
+          <ul class="cs_footer_widget_nav_list cs_mp_0">
+            <li>
+              <Image class="logo_eu" src={logoEU} alt="Logo Unión Europea" />
+            </li>
+            <li>
+              <Image class="logo_eu" src={logoRE} alt="Logo Resiliencia" />
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="cs_footer_col">
+        <div class="cs_footer_widget">
+          <h2 class="cs_footer_widget_title">ultimas noticias</h2>
+          <ul class="cs_recent_post_list cs_mp_0">
+            <li>
+              <div class="cs_recent_post">
+                <div class="cs_recent_post_right">
+                  <p class="">02 Mayo 2025</p>
+                  <h3 class="cs_recent_post_title">
+                    <a href="blog-details.html"
+                      >Avances en diagnósticos personalizados</a
+                    >
+                  </h3>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="cs_recent_post">
+                <div class="cs_recent_post_right">
+                  <p class="">05 Mayo 2025</p>
+                  <h3 class="cs_recent_post_title">
+                    <a href="blog-details.html"
+                      >Terapias innovadoras en Oncología</a
+                    >
+                  </h3>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cs_footer_bottom cs_primary_bg">
+    <div class="container">
+      <div class="cs_footer_bottom_in">
+        <p class="cs_footer_copyright mb-0">
+          Copyright © <span id="year"></span> Evostem Theranostics.
+        </p>
+        <ul class="cs_footer_menu cs_mp_0">
+          <li><a href="about.html">Ciencia</a></li>
+          <li><a href="#">Team</a></li>
+          <li><a href="blog.html">Politicas</a></li>
+          <li><a href="service.html">Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .logo_eu {
+    background-color: white;
+    padding: 5px;
+    border-radius: 10px;
+  }
+  .subvencion {
+    background: #f8f9fb;
+    padding: 40px 0;
+    border-top: 1px solid #e5e7eb;
+  }
+
+  .subvencion__logos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    align-items: center;
+    margin-bottom: 30px;
+  }
+
+  .subvencion__logos img {
+    max-height: 55px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .subvencion__texto {
+    max-width: 950px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #444;
+  }
+
+  .subvencion__texto p {
+    margin-bottom: 15px;
+  }
+
+  /* Tablet */
+  @media (max-width: 992px) {
+    .subvencion__logos {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* Móvil */
+  @media (max-width: 576px) {
+    .subvencion__logos {
+      grid-template-columns: 1fr;
+    }
+
+    .subvencion__logos img {
+      max-height: 45px;
+    }
+
+    .subvencion__texto {
+      font-size: 13px;
+      text-align: left;
+    }
+  }
+</style>

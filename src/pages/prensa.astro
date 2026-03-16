@@ -1,0 +1,190 @@
+---
+import { Image } from "astro:assets";
+import { routes } from "@/config/routes";
+import post1 from "@/assets/img/post_1.jpg";
+import post2 from "@/assets/img/post_2.jpg";
+import post3 from "@/assets/img/post_3.jpg";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="Prensa"
+  description="Conoce más sobre Evostem Theranostics y nuestro compromiso con la investigación y la innovación en terapias avanzadas."
+>
+  <section
+    class="cs_page_heading cs_bg_filed cs_center"
+    data-src="/img/prensa.jpg"
+  >
+    <div class="container">
+      <h1 class="cs_page_title text-white">Prensa</h1>
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item text-white">
+          <a href={routes.home}>Inicio</a>
+        </li>
+        <li class="breadcrumb-item active text-white">Prensa</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="cs_height_110 cs_height_lg_70"></div>
+    <div class="container">
+      <div class="cs_section_heading cs_style_1 text-center">
+        <p
+          class="cs_section_subtitle cs_accent_color wow fadeInUp"
+          data-wow-duration="0.9s"
+          data-wow-delay="0.25s"
+        >
+          <span class="cs_shape_left"></span>NUESTRO BLOG<span
+            class="cs_shape_right"></span>
+        </p>
+        <h2 class="cs_section_title">Últimos Artículos & Publicaciones</h2>
+      </div>
+      <div class="cs_height_50 cs_height_lg_50"></div>
+      <div class="cs_slider cs_style_1 cs_slider_gap_24">
+        <div
+          class="cs_slider_container"
+          data-autoplay="0"
+          data-loop="1"
+          data-speed="600"
+          data-center="0"
+          data-variable-width="0"
+          data-slides-per-view="responsive"
+          data-xs-slides="1"
+          data-sm-slides="2"
+          data-md-slides="3"
+          data-lg-slides="3"
+          data-add-slides="3"
+        >
+          <div class="cs_slider_wrapper">
+            <div class="cs_slide">
+              <article class="cs_post cs_style_1">
+                <a
+                  href="blog-details.html"
+                  class="cs_post_thumbnail position-relative"
+                >
+                  <Image src={post1} alt="Publicación destacada" />
+                  <div class="cs_post_category position-absolute">
+                    Innovación
+                  </div>
+                </a>
+                <div class="cs_post_content position-relative">
+                  <div class="cs_post_meta_wrapper">
+                    <div class="cs_posted_by cs_center position-absolute">
+                      02 May
+                    </div>
+                    <div class="cs_post_meta_item">
+                      <img src="/img/icons/post_user_icon.png" alt="Icono" />
+                      <span>Por: Equipo Evostem</span>
+                    </div>
+                    <div class="cs_post_meta_item">
+                      <img src="/img/icons/post_comment_icon.png" alt="Icono" />
+                      <span>Comentarios</span>
+                    </div>
+                  </div>
+                  <h3 class="cs_post_title">
+                    <a href="blog-details.html"
+                      >Avances en Diagnósticos Personalizados</a
+                    >
+                  </h3>
+                  <p class="cs_post_subtitle">
+                    Explora cómo los nuevos biomarcadores están transformando la
+                    detección temprana de enfermedades.
+                  </p>
+                  <a href="blog-details.html" class="cs_post_btn">
+                    <span>Leer Más</span>
+                    <span><i class="fa-solid fa-angle-right"></i></span>
+                  </a>
+                  <div class="cs_post_shape position-absolute"></div>
+                </div>
+              </article>
+            </div>
+            <div class="cs_slide">
+              <article class="cs_post cs_style_1">
+                <a
+                  href={routes.prensa}
+                  class="cs_post_thumbnail position-relative"
+                >
+                  <Image src={post2} alt="Publicación destacada" />
+                  <div class="cs_post_category position-absolute">Ciencia</div>
+                </a>
+                <div class="cs_post_content position-relative">
+                  <div class="cs_post_meta_wrapper">
+                    <div class="cs_posted_by cs_center position-absolute">
+                      05 May
+                    </div>
+                    <div class="cs_post_meta_item">
+                      <img src="/img/icons/post_user_icon.png" alt="Icono" />
+                      <span>Por: Equipo Evostem</span>
+                    </div>
+                    <div class="cs_post_meta_item">
+                      <img src="/img/icons/post_comment_icon.png" alt="Icono" />
+                      <span>Comentarios</span>
+                    </div>
+                  </div>
+                  <h3 class="cs_post_title">
+                    <a href={routes.prensa}>Terapias Innovadoras en Oncología</a
+                    >
+                  </h3>
+                  <p class="cs_post_subtitle">
+                    Conoce cómo estamos llevando avances científicos a
+                    tratamientos efectivos.
+                  </p>
+                  <a href="blog-details.html" class="cs_post_btn">
+                    <span>Leer Más</span>
+                    <span><i class="fa-solid fa-angle-right"></i></span>
+                  </a>
+                  <div class="cs_post_shape position-absolute"></div>
+                </div>
+              </article>
+            </div>
+            <div class="cs_slide">
+              <article class="cs_post cs_style_1">
+                <a
+                  href={routes.prensa}
+                  class="cs_post_thumbnail position-relative"
+                >
+                  <Image src={post3} alt="Publicación destacada" />
+                  <div class="cs_post_category position-absolute">
+                    Colaboraciones
+                  </div>
+                </a>
+                <div class="cs_post_content position-relative">
+                  <div class="cs_post_meta_wrapper">
+                    <div class="cs_posted_by cs_center position-absolute">
+                      10 May
+                    </div>
+                    <div class="cs_post_meta_item">
+                      <img src="/img/icons/post_user_icon.png" alt="Icono" />
+                      <span>Por: Equipo Evostem</span>
+                    </div>
+                    <div class="cs_post_meta_item">
+                      <img src="/img/icons/post_comment_icon.png" alt="Icono" />
+                      <span>Comentarios</span>
+                    </div>
+                  </div>
+                  <h3 class="cs_post_title">
+                    <a href={routes.team}>
+                      Impacto Global: Alianzas Estratégicas</a
+                    >
+                  </h3>
+                  <p class="cs_post_subtitle">
+                    Descubre cómo nuestras colaboraciones están impulsando
+                    avances en salud.
+                  </p>
+                  <a href={routes.team} class="cs_post_btn">
+                    <span>Leer Más</span>
+                    <span><i class="fa-solid fa-angle-right"></i></span>
+                  </a>
+                  <div class="cs_post_shape position-absolute"></div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+        <div class="cs_pagination cs_style_2"></div>
+      </div>
+    </div>
+    <div class="cs_height_120 cs_height_lg_80"></div>
+  </section>
+</Layout>

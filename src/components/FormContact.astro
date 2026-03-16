@@ -1,0 +1,78 @@
+---
+import { Image } from "astro:assets";
+import stethoscope from "@/assets/img/stethoscope.png";
+---
+
+<section class="cs_card cs_style_3 cs_gray_bg position-relative">
+  <div class="cs_height_110 cs_height_lg_70"></div>
+  <div class="container">
+    <div class="row cs_gap_y_40">
+      <div class="col-lg-6">
+        <div class="cs_section_heading cs_style_1">
+          <p class="cs_section_subtitle cs_accent_color">
+            <span class="cs_shape_left"></span>CONTÁCTANOS
+          </p>
+          <h2 class="cs_section_title">Solicita una Cita</h2>
+        </div>
+        <div class="cs_height_25 cs_height_lg_25"></div>
+        <form class="cs_contact_form row cs_gap_y_30 home_form_area">
+          <div class="col-md-6">
+            <input
+              type="text"
+              name="name"
+              class="cs_form_field"
+              placeholder="Tu nombre"
+            />
+          </div>
+          <div class="col-md-6">
+            <input
+              type="email"
+              name="email"
+              class="cs_form_field"
+              placeholder="Tu correo electrónico"
+            />
+          </div>
+          <div class="col-md-6">
+            <input
+              type="text"
+              name="subject"
+              class="cs_form_field"
+              placeholder="Asunto"
+            />
+          </div>
+          <div class="col-md-6">
+            <input
+              type="text"
+              name="phone"
+              class="cs_form_field"
+              placeholder="Tu teléfono"
+            />
+          </div>
+          <div class="col-lg-12">
+            <textarea
+              rows="5"
+              name="message"
+              class="cs_form_field"
+              placeholder="Tus comentarios"></textarea>
+          </div>
+          <div class="col-lg-12">
+            <button type="submit" class="cs_btn cs_style_1 cs_color_1"
+              >Enviar Solicitud</button
+            >
+          </div>
+        </form>
+      </div>
+      <div class="col-lg-6">
+        <div
+          class="cs_solution_thumbnail cs_bg_filed"
+          data-src="/img/medical_solution_1.jpg"
+        >
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cs_solution_shape position-absolute">
+    <Image src={stethoscope} alt="Icono decorativo" />
+  </div>
+  <div class="cs_height_120 cs_height_lg_80"></div>
+</section>
