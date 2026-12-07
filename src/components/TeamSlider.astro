@@ -1,0 +1,100 @@
+---
+import { Image } from "astro:assets";
+import { getLangFromUrl, getRoutes } from "@/config/routes";
+import { useTranslations } from "@/i18n/ui";
+import type { UIKey } from "@/i18n/ui";
+import imgTeam2 from "@/assets/img/team/team_2.jpg";
+import imgTeam3 from "@/assets/img/team/team_3.jpg";
+import imgTeam4 from "@/assets/img/team/team_4.jpg";
+import imgTeam5 from "@/assets/img/team/team_5.jpg";
+import imgTeam6 from "@/assets/img/team/team_6.jpg";
+import imgTeam7 from "@/assets/img/team/team_7.jpg";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const routes = getRoutes(lang);
+
+const members: {
+  img: ImageMetadata;
+  first: string;
+  last?: string;
+  role: UIKey;
+}[] = [
+  { img: imgTeam5, first: "Dr. Juan Antonio", last: "Marchal Corrales", role: "team.role.doctor" },
+  { img: imgTeam2, first: "Dr. Francisco Gabriel", last: "Ortega Sanchez", role: "team.role.biochemist" },
+  { img: imgTeam3, first: "Dr. Karim Benabdellah", role: "team.role.biologist" },
+  { img: imgTeam4, first: "Dra. María Teresa", last: "Valero Griñán", role: "team.role.pharmacistF" },
+  { img: imgTeam6, first: "Dr. Sergio Manuel", last: "Granados Principal", role: "team.role.pharmacistM" },
+  { img: imgTeam7, first: "Dr. Pedro José", last: "Real Luna", role: "team.role.chemist" },
+];
+---
+
+<section>
+  <div class="cs_height_110 cs_height_lg_70"></div>
+  <div class="container">
+    <div class="cs_section_heading cs_style_1 text-center">
+      <p
+        class="cs_section_subtitle cs_accent_color wow fadeInUp"
+        data-wow-duration="0.9s"
+        data-wow-delay="0.25s"
+      >
+        <span class="cs_shape_left"></span>{t("team.subtitle")}<span
+          class="cs_shape_right"></span>
+      </p>
+      <h2 class="cs_section_title">
+        {t("team.title1")} <br />{t("team.title2")}
+      </h2>
+    </div>
+    <div class="cs_height_50 cs_height_lg_50"></div>
+    <div class="cs_slider cs_style_1 cs_slider_gap_24">
+      <div
+        class="cs_slider_container"
+        data-autoplay="0"
+        data-loop="1"
+        data-speed="600"
+        data-center="0"
+        data-variable-width="0"
+        data-slides-per-view="responsive"
+        data-xs-slides="1"
+        data-sm-slides="2"
+        data-md-slides="3"
+        data-lg-slides="4"
+        data-add-slides="4"
+      >
+        <div class="cs_slider_wrapper">
+          {
+            members.map((m) => (
+              <div class="cs_slide">
+                <div class="cs_team cs_style_1 cs_blue_bg">
+                  <div class="cs_team_shape cs_accent_bg" />
+                  <a href={routes.team} class="cs_team_thumbnail">
+                    <Image
+                      src={m.img}
+                      alt={`${t("team.photo")} ${m.first}${m.last ? ` ${m.last}` : ""}`}
+                    />
+                  </a>
+                  <div class="cs_team_bio">
+                    <h3 class="cs_team_title cs_extra_bold mb-0">
+                      <a href={routes.team}>
+                        {m.first}
+                        {m.last && (
+                          <>
+                            <br /> {m.last}
+                          </>
+                        )}
+                      </a>
+                    </h3>
+                    <p class="cs_team_subtitle">{t(m.role)}</p>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+      <div class="cs_pagination cs_style_2"></div>
+    </div>
+  </div>
+  <div class="cs_height_120 cs_height_lg_80"></div>
+  <hr />
+</section>

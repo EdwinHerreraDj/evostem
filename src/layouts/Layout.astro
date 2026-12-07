@@ -4,20 +4,34 @@ import Header from "../layouts/Header.astro";
 import Footer from "../layouts/Footer.astro";
 import logo from "@/assets/logo.jpg";
 import { Image } from "astro:assets";
+import { getAlternatePath, getLangFromUrl, languages } from "@/config/routes";
+import type { Lang } from "@/config/routes";
+import { useTranslations } from "@/i18n/ui";
 
 interface Props {
   title?: string;
   description?: string;
 }
 
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
 const {
-  title = "Inicio",
-  description = "Una página dedicada al mantenimiento de zonas industriales",
+  title = t("meta.defaultTitle"),
+  description = t("meta.defaultDescription"),
 } = Astro.props;
+
+const alternates = (Object.keys(languages) as Lang[]).map((code) => ({
+  code,
+  // Con `site` configurado en astro.config.mjs las URLs serán absolutas.
+  href: Astro.site
+    ? new URL(getAlternatePath(Astro.url, code), Astro.site).href
+    : getAlternatePath(Astro.url, code),
+}));
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
@@ -25,6 +39,11 @@ const {
     <meta name="generator" content={Astro.generator} />
     <title>{title} | Evostem Theranostics</title>
     <meta name="description" content={description} />
+    {
+      alternates.map((alt) => (
+        <link rel="alternate" hreflang={alt.code} href={alt.href} />
+      ))
+    }
     <link rel="stylesheet" href="/css/bootstrap.min.css" />
     <link rel="stylesheet" href="/css/fontawesome.min.css" />
     <link rel="stylesheet" href="/css/animate.css" />
@@ -36,7 +55,7 @@ const {
     <!-- Preloader -->
     <div class="cs_preloader">
       <div class="cs_preloader_in">
-        <Image src={logo} alt="Cargando..." class="cs_preloader_image" />
+        <Image src={logo} alt={t("meta.loading")} class="cs_preloader_image" />
       </div>
     </div>
     <!-- End Preloader -->

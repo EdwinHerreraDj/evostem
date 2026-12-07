@@ -6,32 +6,32 @@ import logoEuFin from "@/assets/img/unio-eu-fin.png";
 import logoHacienda from "@/assets/img/ministerio-hacienda.png";
 import logoFondos from "@/assets/img/fondos-eu.png";
 import logoJunta from "@/assets/img/junta-andalucia.png";
+import { getLangFromUrl, getRoutes } from "@/config/routes";
+import { useTranslations } from "@/i18n/ui";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const routes = getRoutes(lang);
 ---
 
 <section class="subvencion">
   <div class="container">
     <!-- Logos -->
     <div class="subvencion__logos">
-      <Image src={logoEuFin} alt="Cofinanciado por la Unión Europea" />
-      <Image src={logoHacienda} alt="Ministerio de Hacienda" />
-      <Image src={logoFondos} alt="Fondos Europeos" />
-      <Image src={logoJunta} alt="Junta de Andalucía" />
+      <Image src={logoEuFin} alt={t("footer.grantCofinanced")} />
+      <Image src={logoHacienda} alt={t("footer.grantMinistry")} />
+      <Image src={logoFondos} alt={t("footer.grantFunds")} />
+      <Image src={logoJunta} alt={t("footer.grantJunta")} />
     </div>
 
     <!-- Texto legal -->
     <div class="subvencion__texto">
       <p>
-        <strong>EVOSTEM THERANOSTICS, S.L.</strong> ha sido beneficiaria de una subvención
-        cofinanciada por la Unión Europea, a través del Fondo Europeo de Desarrollo
-        Regional (FEDER), y la Administración de la Junta de Andalucía, a través de
-        la Consejería de Empleo, Empresa y Trabajo Autónomo, cuyo objetivo es mejorar
-        la competitividad y la digitalización del sector comercial en Andalucía.
+        <strong>EVOSTEM THERANOSTICS, S.L.</strong> {t("footer.grantText1")}
       </p>
 
       <p>
-        El proyecto ha impulsado el proceso de transformación digital del
-        comercio online mediante la implantación de un software ERP, un software
-        CRM y un software de gestión de almacenes.
+        {t("footer.grantText2")}
       </p>
     </div>
   </div>
@@ -55,12 +55,12 @@ import logoJunta from "@/assets/img/junta-andalucia.png";
           <ul class="cs_footer_contact cs_mp_0">
             <li>
               <i class="fa-regular fa-clock"></i>
-              Horario: <br />
-              Lunes - Viernes: 8.00h - 18.00h.
+              {t("footer.hours")} <br />
+              {t("footer.hoursValue")}
             </li>
             <li>
               <i class="fa-solid fa-location-dot"></i>
-              Paseo del Emperador Carlos V, 10, local 1, 18007 Granada, España
+              {t("footer.address")}
             </li>
             <li>
               <i class="fa-solid fa-phone"></i>
@@ -82,40 +82,38 @@ import logoJunta from "@/assets/img/junta-andalucia.png";
       </div>
       <div class="cs_footer_col">
         <div class="cs_footer_widget">
-          <h2 class="cs_footer_widget_title">Link de interes</h2>
+          <h2 class="cs_footer_widget_title">{t("footer.links")}</h2>
           <ul class="cs_footer_widget_nav_list cs_mp_0">
-            <li><a href="#">Investigación</a></li>
-            <li><a href="#">Quienes somos</a></li>
-            <li><a href="#">Prensa</a></li>
-            <li><a href="#">Equipo</a></li>
+            <li><a href={routes.servicios}>{t("nav.research")}</a></li>
+            <li><a href={routes.nosotros}>{t("nav.about")}</a></li>
+            <li><a href={routes.prensa}>{t("nav.press")}</a></li>
+            <li><a href={routes.team}>{t("nav.team")}</a></li>
           </ul>
         </div>
       </div>
       <div class="cs_footer_col">
         <div class="cs_footer_widget">
-          <h2 class="cs_footer_widget_title">Proyecto financiado</h2>
+          <h2 class="cs_footer_widget_title">{t("footer.funded")}</h2>
           <ul class="cs_footer_widget_nav_list cs_mp_0">
             <li>
-              <Image class="logo_eu" src={logoEU} alt="Logo Unión Europea" />
+              <Image class="logo_eu" src={logoEU} alt={t("footer.euLogo")} />
             </li>
             <li>
-              <Image class="logo_eu" src={logoRE} alt="Logo Resiliencia" />
+              <Image class="logo_eu" src={logoRE} alt={t("footer.resilienceLogo")} />
             </li>
           </ul>
         </div>
       </div>
       <div class="cs_footer_col">
         <div class="cs_footer_widget">
-          <h2 class="cs_footer_widget_title">ultimas noticias</h2>
+          <h2 class="cs_footer_widget_title">{t("footer.latestNews")}</h2>
           <ul class="cs_recent_post_list cs_mp_0">
             <li>
               <div class="cs_recent_post">
                 <div class="cs_recent_post_right">
-                  <p class="">02 Mayo 2025</p>
+                  <p class="">{t("footer.news1Date")}</p>
                   <h3 class="cs_recent_post_title">
-                    <a href="blog-details.html"
-                      >Avances en diagnósticos personalizados</a
-                    >
+                    <a href={routes.prensa}>{t("footer.news1")}</a>
                   </h3>
                 </div>
               </div>
@@ -123,11 +121,9 @@ import logoJunta from "@/assets/img/junta-andalucia.png";
             <li>
               <div class="cs_recent_post">
                 <div class="cs_recent_post_right">
-                  <p class="">05 Mayo 2025</p>
+                  <p class="">{t("footer.news2Date")}</p>
                   <h3 class="cs_recent_post_title">
-                    <a href="blog-details.html"
-                      >Terapias innovadoras en Oncología</a
-                    >
+                    <a href={routes.prensa}>{t("footer.news2")}</a>
                   </h3>
                 </div>
               </div>
@@ -144,10 +140,10 @@ import logoJunta from "@/assets/img/junta-andalucia.png";
           Copyright © <span id="year"></span> Evostem Theranostics.
         </p>
         <ul class="cs_footer_menu cs_mp_0">
-          <li><a href="about.html">Ciencia</a></li>
-          <li><a href="#">Team</a></li>
-          <li><a href="blog.html">Politicas</a></li>
-          <li><a href="service.html">Cookies</a></li>
+          <li><a href={routes.servicios}>{t("footer.science")}</a></li>
+          <li><a href={routes.team}>{t("nav.team")}</a></li>
+          <li><a href="#">{t("footer.policies")}</a></li>
+          <li><a href="#">{t("footer.cookies")}</a></li>
         </ul>
       </div>
     </div>

@@ -8686,3 +8686,79 @@ label {
 .cs_btn i {
   margin-left: 10px;
 }
+
+/*--------------------------------------------------------------
+  Ajustes de cabecera: logo, selector de idioma y menú en portátiles
+----------------------------------------------------------------*/
+.cs_header_logo {
+  width: 15em;
+  max-width: 100%;
+  height: auto;
+}
+.cs_lang_switch > a {
+  gap: 6px;
+}
+.cs_lang_switch .cs_lang_active > a {
+  color: var(--accent-color);
+  font-weight: 600;
+}
+
+/* Escritorio: el menú nunca debe partirse en dos líneas */
+@media screen and (min-width: 1200px) {
+  .cs_nav .cs_nav_list {
+    -ms-flex-wrap: nowrap;
+    flex-wrap: nowrap;
+  }
+  .cs_nav .cs_nav_list > li > a,
+  .cs_header_btn {
+    white-space: nowrap;
+  }
+  /* En escritorio se muestra solo "ES"/"EN" con el icono */
+  .cs_lang_switch .cs_lang_label {
+    display: none;
+  }
+  .cs_lang_switch > ul {
+    width: 160px !important;
+    left: auto !important;
+    right: 0;
+  }
+}
+
+/* Pantallas grandes de portátil (1400px - 1599px) */
+@media screen and (min-width: 1400px) and (max-width: 1599px) {
+  .cs_nav .cs_nav_list > li {
+    margin-right: 30px;
+  }
+}
+
+/* Portátiles (1200px - 1399px): contenedor de 1140px */
+@media screen and (min-width: 1200px) and (max-width: 1399px) {
+  .cs_header_logo {
+    width: 11em;
+  }
+  .cs_site_header.cs_style_1 .cs_main_header_right {
+    gap: 5px 22px;
+  }
+  .cs_nav {
+    font-size: 15px;
+  }
+  .cs_nav .cs_nav_list > li {
+    margin-right: 22px;
+  }
+  .cs_header_btn.cs_btn.cs_style_1 {
+    font-size: 15px;
+    padding: 9px 20px;
+  }
+}
+
+/* Tablet y móvil (menú hamburguesa) */
+@media screen and (max-width: 1199px) {
+  .cs_lang_switch .cs_lang_current {
+    display: none;
+  }
+}
+@media screen and (max-width: 575px) {
+  .cs_header_logo {
+    width: 10em;
+  }
+}

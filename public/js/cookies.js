@@ -60,7 +60,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const publicidad = document.querySelector('input[name="cookiesPublicidad"]:checked');
 
         if (!personalizacion || !analitica || !publicidad) {
-            alert("Debes seleccionar una opción para cada categoría.");
+            alert(banner.dataset.selectAllMsg || "Debes seleccionar una opción para cada categoría.");
             return;
         }
 

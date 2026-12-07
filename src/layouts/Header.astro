@@ -1,7 +1,19 @@
 ---
 import { Image } from "astro:assets";
-import { routes } from "@/config/routes";
+import {
+  getAlternatePath,
+  getLangFromUrl,
+  getRoutes,
+  languages,
+} from "@/config/routes";
+import type { Lang } from "@/config/routes";
+import { useTranslations } from "@/i18n/ui";
 import logo from "@/assets/logo.jpg";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const routes = getRoutes(lang);
+const langCodes = Object.keys(languages) as Lang[];
 ---
 
 <header
@@ -12,40 +24,52 @@ import logo from "@/assets/logo.jpg";
       <div class="cs_main_header_in">
         <div class="cs_main_header_left">
           <a class="cs_site_branding" href={routes.home}>
-            <Image style="width: 15em;" src={logo} alt="Logo" />
+            <Image class="cs_header_logo" src={logo} alt="Evostem Theranostics" />
           </a>
         </div>
         <div class="cs_main_header_right">
           <div class="cs_nav cs_primary_color">
             <ul class="cs_nav_list">
-              <li>
-                <a href={routes.home}>Inicio</a>
-              </li>
-              <li><a href={routes.nosotros}>Quienes somos</a></li>
+              <li><a href={routes.home}>{t("nav.home")}</a></li>
+              <li><a href={routes.nosotros}>{t("nav.about")}</a></li>
               <li class="menu-item-has-children">
-                <a href={routes.servicios}>Investigación</a>
+                <a href={routes.servicios}>{t("nav.research")}</a>
                 <ul>
-                  <li><a href={routes.servicios}>Ciencia</a></li>
-                  <li><a href={routes.servicios}>Service Details</a></li>
+                  <li><a href={routes.servicios}>{t("nav.science")}</a></li>
+                  <li>
+                    <a href={routes.servicios}>{t("nav.serviceDetails")}</a>
+                  </li>
                 </ul>
               </li>
-              <li>
-                <a href={routes.prensa}>Prensa</a>
-              </li>
-              <li>
-                <a href={routes.team}>Equipo</a>
-              </li>
-              <li class="menu-item-has-children">
-                <a href="">Idioma</a>
+              <li><a href={routes.prensa}>{t("nav.press")}</a></li>
+              <li><a href={routes.team}>{t("nav.team")}</a></li>
+              <li class="menu-item-has-children cs_lang_switch">
+                <a href={getAlternatePath(Astro.url, lang)} aria-label={t("nav.language")}>
+                  <i class="fa-solid fa-globe"></i>
+                  <span class="cs_lang_current">{lang.toUpperCase()}</span>
+                  <span class="cs_lang_label">{t("nav.language")}</span>
+                </a>
                 <ul>
-                  <li><a href="/">Ingles</a></li>
-                  <li><a href="/">Español</a></li>
+                  {
+                    langCodes.map((code) => (
+                      <li class={code === lang ? "cs_lang_active" : undefined}>
+                        <a
+                          href={getAlternatePath(Astro.url, code)}
+                          hreflang={code}
+                          lang={code}
+                          aria-current={code === lang ? "true" : undefined}
+                        >
+                          {languages[code]}
+                        </a>
+                      </li>
+                    ))
+                  }
                 </ul>
               </li>
             </ul>
           </div>
-          <a href={routes.contacto} class="cs_btn cs_style_1 cs_color_1">
-            <span>Contacto </span>
+          <a href={routes.contacto} class="cs_btn cs_style_1 cs_color_1 cs_header_btn">
+            <span>{t("nav.contact")}</span>
             <i class="fa-solid fa-angles-right"></i>
           </a>
         </div>

@@ -1,6 +1,14 @@
+---
+import { getLangFromUrl } from "@/config/routes";
+import { useTranslations } from "@/i18n/ui";
+
+const t = useTranslations(getLangFromUrl(Astro.url));
+---
+
 <!-- Banner de Cookies (Bootstrap 5.3) --><!-- Banner de Cookies Mejorado (Bootstrap 5.3) -->
 <div
   id="cookieBanner"
+  data-select-all-msg={t("cookies.selectAll")}
   class="position-fixed bottom-0 start-0 w-100 shadow-lg"
   style="z-index: 9999; background: rgba(20, 20, 20, 0.92); backdrop-filter: blur(6px);"
 >
@@ -22,10 +30,9 @@
       </div>
 
       <div>
-        <h5 class="mb-1 text-white fw-semibold">Consentimiento de Cookies</h5>
+        <h5 class="mb-1 text-white fw-semibold">{t("cookies.title")}</h5>
         <p class="mb-0 small text-white-50">
-          Usamos cookies para analizar el tráfico, mejorar tu experiencia y
-          ofrecer contenido adaptado.
+          {t("cookies.text")}
         </p>
       </div>
     </div>
@@ -36,14 +43,14 @@
         id="acceptCookies"
         class="btn btn-success btn-sm px-3 fw-semibold shadow-sm"
       >
-        Aceptar
+        {t("cookies.accept")}
       </button>
 
       <button
         id="rechazoCookies"
         class="btn btn-outline-light btn-sm px-3 fw-semibold shadow-sm"
       >
-        Rechazar
+        {t("cookies.reject")}
       </button>
 
       <button
@@ -52,7 +59,7 @@
         data-bs-toggle="modal"
         data-bs-target="#cookieSettingsModal"
       >
-        Configurar
+        {t("cookies.configure")}
       </button>
     </div>
   </div>
@@ -72,7 +79,7 @@
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title" id="cookieSettingsLabel">
-          Panel de configuración de cookies
+          {t("cookies.modalTitle")}
         </h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"
         ></button>
@@ -80,10 +87,7 @@
 
       <div class="modal-body">
         <p class="text-muted">
-          En este panel puedes gestionar las cookies que utilizamos en nuestra
-          página web. Algunas son esenciales para el funcionamiento básico,
-          mientras que otras nos permiten mejorar tu experiencia, analizar el
-          uso del sitio o mostrar contenido relevante.
+          {t("cookies.modalIntro")}
         </p>
 
         <!-- ACORDEÓN -->
@@ -99,7 +103,7 @@
                 data-bs-toggle="collapse"
                 data-bs-target="#collapsePersonalizacion"
               >
-                Cookies de personalización
+                {t("cookies.personalization")}
               </button>
             </h2>
 
@@ -110,15 +114,10 @@
             >
               <div class="accordion-body">
                 <p>
-                  Estas cookies permiten que el sitio recuerde tus ajustes y
-                  preferencias, como el idioma, la región o el tipo de
-                  navegador. Son útiles para adaptar la experiencia a tu forma
-                  de navegar y mantener la coherencia visual entre páginas.
+                  {t("cookies.personalizationText")}
                 </p>
                 <p class="mb-3 text-muted small">
-                  <strong>Ejemplos:</strong> recordar selección de idioma, preferencias
-                  de accesibilidad, mantener configuraciones de interfaz, ajustar
-                  contenido según el dispositivo.
+                  <strong>{t("cookies.examples")}</strong> {t("cookies.personalizationExamples")}
                 </p>
 
                 <div class="form-check">
@@ -128,7 +127,7 @@
                     name="cookiesPersonalizacion"
                     value="Permitir"
                   />
-                  <label class="form-check-label">Permitir</label>
+                  <label class="form-check-label">{t("cookies.allow")}</label>
                 </div>
 
                 <div class="form-check">
@@ -138,7 +137,7 @@
                     name="cookiesPersonalizacion"
                     value="Rechazar"
                   />
-                  <label class="form-check-label">Rechazar</label>
+                  <label class="form-check-label">{t("cookies.deny")}</label>
                 </div>
               </div>
             </div>
@@ -155,7 +154,7 @@
                 data-bs-toggle="collapse"
                 data-bs-target="#collapseAnalitica"
               >
-                Cookies de analítica y rendimiento
+                {t("cookies.analytics")}
               </button>
             </h2>
 
@@ -166,15 +165,10 @@
             >
               <div class="accordion-body">
                 <p>
-                  Estas cookies recopilan información anónima sobre cómo
-                  interactúas con la web, qué secciones visitas, cuánto tiempo
-                  permaneces, o si encuentras errores. Nos ayudan a mejorar la
-                  funcionalidad, optimizar el rendimiento y comprender cómo
-                  navegan los usuarios.
+                  {t("cookies.analyticsText")}
                 </p>
                 <p class="mb-3 text-muted small">
-                  <strong>Ejemplos:</strong> datos de Google Analytics, métricas
-                  de rendimiento, análisis de clics y navegación.
+                  <strong>{t("cookies.examples")}</strong> {t("cookies.analyticsExamples")}
                 </p>
 
                 <div class="form-check">
@@ -184,7 +178,7 @@
                     name="cookiesAnalitica"
                     value="Permitir"
                   />
-                  <label class="form-check-label">Permitir</label>
+                  <label class="form-check-label">{t("cookies.allow")}</label>
                 </div>
 
                 <div class="form-check">
@@ -194,7 +188,7 @@
                     name="cookiesAnalitica"
                     value="Rechazar"
                   />
-                  <label class="form-check-label">Rechazar</label>
+                  <label class="form-check-label">{t("cookies.deny")}</label>
                 </div>
               </div>
             </div>
@@ -211,7 +205,7 @@
                 data-bs-toggle="collapse"
                 data-bs-target="#collapsePublicidad"
               >
-                Cookies de publicidad personalizada
+                {t("cookies.ads")}
               </button>
             </h2>
 
@@ -222,15 +216,10 @@
             >
               <div class="accordion-body">
                 <p>
-                  Estas cookies permiten mostrar anuncios adaptados a tus
-                  intereses en nuestro sitio o en plataformas externas. Se basan
-                  en tu actividad de navegación y en tu interacción con
-                  diferentes contenidos. Si las rechazas, verás publicidad
-                  genérica sin personalización.
+                  {t("cookies.adsText")}
                 </p>
                 <p class="mb-3 text-muted small">
-                  <strong>Ejemplos:</strong> anuncios segmentados, seguimiento en
-                  redes sociales, campañas personalizadas.
+                  <strong>{t("cookies.examples")}</strong> {t("cookies.adsExamples")}
                 </p>
 
                 <div class="form-check">
@@ -240,7 +229,7 @@
                     name="cookiesPublicidad"
                     value="Permitir"
                   />
-                  <label class="form-check-label">Permitir</label>
+                  <label class="form-check-label">{t("cookies.allow")}</label>
                 </div>
 
                 <div class="form-check">
@@ -250,7 +239,7 @@
                     name="cookiesPublicidad"
                     value="Rechazar"
                   />
-                  <label class="form-check-label">Rechazar</label>
+                  <label class="form-check-label">{t("cookies.deny")}</label>
                 </div>
               </div>
             </div>
@@ -260,12 +249,10 @@
       </div>
 
       <div class="modal-footer">
-        <button id="deacuerdoAll" class="btn btn-success">Permitir todas</button
-        >
-        <button id="rechazatAll" class="btn btn-danger">Rechazar todas</button>
+        <button id="deacuerdoAll" class="btn btn-success">{t("cookies.allowAll")}</button>
+        <button id="rechazatAll" class="btn btn-danger">{t("cookies.rejectAll")}</button>
         <button id="confirmSettings" class="btn btn-primary"
-          >Confirmar ajustes</button
-        >
+          >{t("cookies.confirm")}</button>
       </div>
     </div>
   </div>

@@ -1,0 +1,42 @@
+---
+import { getLangFromUrl, getRoutes } from "@/config/routes";
+import Layout from "@/layouts/Layout.astro";
+import FormContact from "@/components/FormContact.astro";
+import { useTranslations } from "@/i18n/ui";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const routes = getRoutes(lang);
+
+const copy = {
+  es: {
+    title: "Contacto",
+    metaDescription:
+      "Ponte en contacto con Evostem Theranostics para consultas, colaboraciones o más información sobre nuestras investigaciones y servicios.",
+  },
+  en: {
+    title: "Contact",
+    metaDescription:
+      "Get in touch with Evostem Theranostics for enquiries, collaborations or more information about our research and services.",
+  },
+}[lang];
+---
+
+<Layout title={copy.title} description={copy.metaDescription}>
+  <section
+    class="cs_page_heading cs_bg_filed cs_center"
+    data-src="/img/contacto.jpg"
+  >
+    <div class="container">
+      <h1 class="cs_page_title text-white">{copy.title}</h1>
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item text-white">
+          <a href={routes.home}>{t("nav.home")}</a>
+        </li>
+        <li class="breadcrumb-item active text-white">{copy.title}</li>
+      </ol>
+    </div>
+  </section>
+
+  <FormContact />
+</Layout>

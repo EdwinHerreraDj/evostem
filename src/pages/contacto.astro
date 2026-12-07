@@ -1,28 +1,5 @@
 ---
-import { Image } from "astro:assets";
-import { routes } from "@/config/routes";
-import Layout from "../layouts/Layout.astro";
-import FormContact from "@/components/FormContact.astro";
+import ContactView from "@/views/ContactView.astro";
 ---
 
-<Layout
-  title="Contacto"
-  description="Ponte en contacto con Evostem Theranostics para consultas, colaboraciones o más información sobre nuestras investigaciones y servicios."
->
-  <section
-    class="cs_page_heading cs_bg_filed cs_center"
-    data-src="/img/contacto.jpg"
-  >
-    <div class="container">
-      <h1 class="cs_page_title text-white">Contacto</h1>
-      <ol class="breadcrumb">
-        <li class="breadcrumb-item text-white">
-          <a href={routes.home}>Inicio</a>
-        </li>
-        <li class="breadcrumb-item active text-white">Contacto</li>
-      </ol>
-    </div>
-  </section>
-
-  <FormContact />
-</Layout>
+<ContactView />

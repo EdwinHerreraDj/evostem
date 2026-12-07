@@ -1,0 +1,638 @@
+---
+import { Image } from "astro:assets";
+import { getLangFromUrl, getRoutes } from "@/config/routes";
+import Layout from "@/layouts/Layout.astro";
+import FormContact from "@/components/FormContact.astro";
+import TeamSlider from "@/components/TeamSlider.astro";
+import BlogSlider from "@/components/BlogSlider.astro";
+import { useTranslations } from "@/i18n/ui";
+import imgAbout from "@/assets/img/cta_img_1.jpg";
+import imgProject1 from "@/assets/img/project_1.jpg";
+import imgProject2 from "@/assets/img/project_2.jpg";
+import imgProject3 from "@/assets/img/project_3.jpg";
+import imgProject4 from "@/assets/img/project_4.jpg";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const routes = getRoutes(lang);
+
+const copy = {
+  es: {
+    metaTitle: "Inicio",
+    metaDescription:
+      "Evostem Theranostics transforma los avances científicos en soluciones reales para pacientes: diagnóstico avanzado y terapias innovadoras.",
+    videoFallback: "Tu navegador no soporta la reproducción de videos.",
+    heroTitle: "Innovación y",
+    heroTitleAccent: "Salud.",
+    heroSubtitle:
+      "En Evostem, transformamos los avances científicos en soluciones reales para pacientes, con tratamientos innovadores y diagnósticos avanzados que marcan la diferencia.",
+    heroInfo: "Conoce nuestras investigaciones.",
+    heroInfoLink: "Descubre más aquí",
+    heroContact: "Contáctanos",
+    heroMore: "Conoce más",
+    ctaImgAlt: "Equipo de investigación",
+    ctaTitle: "Conoce al equipo detrás de la innovación.",
+    ctaText:
+      "En Evostem Theranostic, trabajamos para transformar vidas con ciencia y compromiso.",
+    ctaBtn: "Conócenos",
+    aboutImg1Alt: "Imagen de laboratorio de investigación Evostem",
+    aboutImg2Alt: "Imagen de equipo",
+    aboutSubtitle: "SOBRE NOSOTROS",
+    aboutTitle: "Más de 10 años impulsando la innovación médica.",
+    aboutText:
+      "En Evostem Theranostics, lideramos la transferencia de conocimiento científico para transformar la atención médica. Nuestro equipo trabaja incansablemente para desarrollar diagnósticos avanzados y terapias innovadoras que mejoren la calidad de vida de los pacientes.",
+    about1Title: "Soporte al paciente",
+    about1Text:
+      "Nuestro compromiso es acompañarte en cada etapa del proceso médico.",
+    about2Title: "Equipo de expertos",
+    about2Text:
+      "Un equipo multidisciplinar dedicado a la investigación y la innovación.",
+    aboutNote:
+      "Descubre cómo estamos marcando la diferencia en la atención médica con un enfoque científico",
+    aboutNoteLink: "LEER MÁS +",
+    quote: "“Nuestro sueño es erradicar lo que robó tantos sueños.”",
+    servicesSubtitle: "LÍNEAS DE TRABAJO",
+    servicesTitle: "Investigación Científica para el Progreso de la Salud",
+    servicesText:
+      "En Evostem Theranostic desarrollamos proyectos de investigación biomédica, medicina regenerativa y tecnologías aplicadas al diagnóstico y tratamiento de enfermedades. Nuestro trabajo combina ciencia, innovación y rigor para generar soluciones que impacten directamente en la salud.",
+    services: [
+      {
+        icon: "/img/icons/service_icon_1.png",
+        bg: "/img/servicios/servicio-1.jpg",
+        alt: "Investigación clínica",
+        title: "Medicina Personalizada",
+        text: "Estudio de biomarcadores y desarrollo de estrategias terapéuticas adaptadas al perfil biológico de cada paciente.",
+      },
+      {
+        icon: "/img/icons/service_icon_2.png",
+        bg: "/img/servicios/servicio-2.jpg",
+        alt: "Diagnóstico científico",
+        title: "Diagnóstico de Alta Precisión",
+        text: "Uso de plataformas tecnológicas avanzadas para detectar enfermedades de forma temprana y fiable.",
+      },
+      {
+        icon: "/img/icons/service_icon_3.png",
+        bg: "/img/servicios/servicio-3.jpg",
+        alt: "Investigación traslacional",
+        title: "Investigación Traslacional",
+        text: "Transformamos resultados de laboratorio en aplicaciones clínicas con impacto real en el tratamiento de enfermedades.",
+      },
+      {
+        icon: "/img/icons/service_icon_4.png",
+        bg: "/img/servicios/servicio-4.jpg",
+        alt: "Colaboración científica",
+        title: "Proyectos Colaborativos",
+        text: "Cooperamos con universidades, hospitales e instituciones científicas para impulsar avances en medicina y biotecnología.",
+      },
+    ],
+    servicesFooter1: "Investigación rigurosa orientada al bienestar y la prevención.",
+    servicesFooter2: "Conoce más sobre nuestras áreas de trabajo",
+    servicesFooterLink: "VER MÁS",
+    projectsSubtitle: "NUESTROS PROYECTOS",
+    projectsTitle: "Investigación que Genera Resultados Reales",
+    projectsText:
+      "En Evostem Theranostic desarrollamos proyectos centrados en la investigación biomédica, el desarrollo de tecnologías sanitarias y la aplicación clínica de nuevos modelos diagnósticos y terapéuticos. Estos son algunos de nuestros trabajos más relevantes.",
+    tabDiagnostics: "Diagnóstico",
+    tabTherapies: "Terapias",
+    tabResearch: "Investigación",
+    projectImgAlt: "Imagen del proyecto",
+    diagnostics: [
+      {
+        img: imgProject1,
+        title: "Diagnóstico Oncológico de Alta Precisión",
+        text: "Desarrollo de plataformas diagnósticas orientadas a la detección precoz del cáncer mediante análisis molecular avanzado.",
+      },
+      {
+        img: imgProject2,
+        title: "Análisis Genómico Aplicado",
+        text: "Implementación de pruebas genéticas orientadas a la identificación de variantes relevantes en el diseño de terapias personalizadas.",
+      },
+      {
+        img: imgProject3,
+        title: "Identificación de Biomarcadores Clínicos",
+        text: "Investigación de biomarcadores predictivos para apoyar decisiones clínicas más precisas y mejorar la respuesta terapéutica.",
+      },
+    ],
+    therapies: [
+      {
+        img: imgProject4,
+        title: "Desarrollo de Nuevas Estrategias Terapéuticas",
+        text: "Diseño y validación de tratamientos experimentales para patologías de origen inflamatorio, genético y degenerativo.",
+      },
+    ],
+    research: [
+      {
+        img: undefined,
+        title: "Investigación Biomédica Aplicada",
+        text: "Proyectos centrados en transferencia tecnológica, desarrollo de modelos experimentales y validación científica.",
+      },
+    ],
+    cta2Subtitle: "CONOCE MÁS",
+    cta2Title: "Ciencia y Tecnología para Mejorar la Salud.",
+    cta2Text:
+      "En Evostem Research Group impulsamos proyectos de investigación biomédica orientados a desarrollar nuevas herramientas diagnósticas, terapias avanzadas y soluciones que puedan aplicarse de forma directa en el entorno clínico.",
+    cta2Btn: "Descubre Más",
+  },
+  en: {
+    metaTitle: "Home",
+    metaDescription:
+      "Evostem Theranostics turns scientific advances into real solutions for patients: advanced diagnostics and innovative therapies.",
+    videoFallback: "Your browser does not support video playback.",
+    heroTitle: "Innovation and",
+    heroTitleAccent: "Health.",
+    heroSubtitle:
+      "At Evostem, we turn scientific advances into real solutions for patients, with innovative treatments and advanced diagnostics that make a difference.",
+    heroInfo: "Explore our research.",
+    heroInfoLink: "Find out more here",
+    heroContact: "Contact us",
+    heroMore: "Learn more",
+    ctaImgAlt: "Research team",
+    ctaTitle: "Meet the team behind the innovation.",
+    ctaText:
+      "At Evostem Theranostics, we work to transform lives through science and commitment.",
+    ctaBtn: "About us",
+    aboutImg1Alt: "Evostem research laboratory",
+    aboutImg2Alt: "Our team",
+    aboutSubtitle: "ABOUT US",
+    aboutTitle: "Over 10 years driving medical innovation.",
+    aboutText:
+      "At Evostem Theranostics, we lead the transfer of scientific knowledge to transform healthcare. Our team works tirelessly to develop advanced diagnostics and innovative therapies that improve patients' quality of life.",
+    about1Title: "Patient support",
+    about1Text:
+      "We are committed to supporting you at every stage of the medical process.",
+    about2Title: "Expert team",
+    about2Text:
+      "A multidisciplinary team dedicated to research and innovation.",
+    aboutNote:
+      "Discover how we are making a difference in healthcare with a scientific approach",
+    aboutNoteLink: "READ MORE +",
+    quote: "“Our dream is to eradicate what stole so many dreams.”",
+    servicesSubtitle: "AREAS OF WORK",
+    servicesTitle: "Scientific Research for Better Health",
+    servicesText:
+      "At Evostem Theranostics we carry out projects in biomedical research, regenerative medicine and technologies applied to the diagnosis and treatment of disease. Our work combines science, innovation and rigour to create solutions with a direct impact on health.",
+    services: [
+      {
+        icon: "/img/icons/service_icon_1.png",
+        bg: "/img/servicios/servicio-1.jpg",
+        alt: "Clinical research",
+        title: "Personalised Medicine",
+        text: "Study of biomarkers and development of therapeutic strategies tailored to each patient's biological profile.",
+      },
+      {
+        icon: "/img/icons/service_icon_2.png",
+        bg: "/img/servicios/servicio-2.jpg",
+        alt: "Scientific diagnostics",
+        title: "High-Precision Diagnostics",
+        text: "Use of advanced technology platforms to detect disease early and reliably.",
+      },
+      {
+        icon: "/img/icons/service_icon_3.png",
+        bg: "/img/servicios/servicio-3.jpg",
+        alt: "Translational research",
+        title: "Translational Research",
+        text: "We turn laboratory results into clinical applications with a real impact on the treatment of disease.",
+      },
+      {
+        icon: "/img/icons/service_icon_4.png",
+        bg: "/img/servicios/servicio-4.jpg",
+        alt: "Scientific collaboration",
+        title: "Collaborative Projects",
+        text: "We work with universities, hospitals and scientific institutions to drive progress in medicine and biotechnology.",
+      },
+    ],
+    servicesFooter1: "Rigorous research focused on well-being and prevention.",
+    servicesFooter2: "Learn more about our areas of work",
+    servicesFooterLink: "SEE MORE",
+    projectsSubtitle: "OUR PROJECTS",
+    projectsTitle: "Research That Delivers Real Results",
+    projectsText:
+      "At Evostem Theranostics we develop projects focused on biomedical research, the development of health technologies and the clinical application of new diagnostic and therapeutic models. Here are some of our most relevant work.",
+    tabDiagnostics: "Diagnostics",
+    tabTherapies: "Therapies",
+    tabResearch: "Research",
+    projectImgAlt: "Project image",
+    diagnostics: [
+      {
+        img: imgProject1,
+        title: "High-Precision Cancer Diagnostics",
+        text: "Development of diagnostic platforms for the early detection of cancer through advanced molecular analysis.",
+      },
+      {
+        img: imgProject2,
+        title: "Applied Genomic Analysis",
+        text: "Implementation of genetic tests to identify relevant variants for the design of personalised therapies.",
+      },
+      {
+        img: imgProject3,
+        title: "Clinical Biomarker Identification",
+        text: "Research into predictive biomarkers to support more accurate clinical decisions and improve therapeutic response.",
+      },
+    ],
+    therapies: [
+      {
+        img: imgProject4,
+        title: "Development of New Therapeutic Strategies",
+        text: "Design and validation of experimental treatments for inflammatory, genetic and degenerative conditions.",
+      },
+    ],
+    research: [
+      {
+        img: undefined,
+        title: "Applied Biomedical Research",
+        text: "Projects focused on technology transfer, development of experimental models and scientific validation.",
+      },
+    ],
+    cta2Subtitle: "LEARN MORE",
+    cta2Title: "Science and Technology to Improve Health.",
+    cta2Text:
+      "At Evostem Research Group we drive biomedical research projects aimed at developing new diagnostic tools, advanced therapies and solutions that can be applied directly in clinical practice.",
+    cta2Btn: "Find Out More",
+  },
+}[lang];
+
+const tabs = [
+  { id: "diagnostics", label: copy.tabDiagnostics, items: copy.diagnostics },
+  { id: "therapies", label: copy.tabTherapies, items: copy.therapies },
+  { id: "research", label: copy.tabResearch, items: copy.research },
+];
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+
+<Layout title={copy.metaTitle} description={copy.metaDescription}>
+  <!-- Start Hero Section -->
+  <section class="position-relative">
+    <div class="cs_hero cs_style_1 cs_bg_filed">
+      <!-- Video de fondo -->
+      <video autoplay muted loop playsinline class="cs_hero_video_bg">
+        <source src="/img/evostem.mp4" type="video/mp4" />
+        {copy.videoFallback}
+      </video>
+      <div class="container">
+        <div class="cs_hero_text cs_align_right">
+          <div class="cs_hero_text_in">
+            <h1 class="cs_hero_title">
+              {copy.heroTitle} <span>{copy.heroTitleAccent}</span>
+            </h1>
+            <p class="cs_hero_subtitle">{copy.heroSubtitle}</p>
+            <div class="cs_hero_info">
+              <h3>{copy.heroInfo}</h3>
+              <p>
+                <a
+                  href={routes.servicios}
+                  style="color: #fff; text-decoration: underline;"
+                  >{copy.heroInfoLink}</a
+                >
+              </p>
+            </div>
+            <div class="cs_hero_btns">
+              <a href={routes.contacto} class="cs_btn cs_style_1 cs_color_1">
+                <span>{copy.heroContact}</span>
+                <i class="fa-solid fa-angles-right"></i>
+              </a>
+              <a href={routes.nosotros} class="cs_btn cs_style_1 cs_color_2">
+                <span>{copy.heroMore}</span>
+                <i class="fa-solid fa-angles-right"></i>
+              </a>
+            </div>
+          </div>
+          <div class="cs_hero_shape">
+            <img
+              src="/img/icons/hero_icon.png"
+              alt=""
+              class="cs_spinner_img"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End Hero Section -->
+
+  <!-- Start CTA Section -->
+  <section
+    class="cs_cta cs_style_1 cs_blue_bg position-relative overflow-hidden"
+  >
+    <div class="container">
+      <div class="cs_cta_in">
+        <div class="cs_cta_left">
+          <div
+            class="cs_cta_thumb wow fadeInLeft"
+            data-wow-duration="0.9s"
+            data-wow-delay="0.25s"
+          >
+            <Image src={imgAbout} alt={copy.ctaImgAlt} />
+          </div>
+          <div class="cs_cta_info">
+            <h2 class="cs_cta_title">{copy.ctaTitle}</h2>
+            <p class="cs_cta_subtitle">{copy.ctaText}</p>
+          </div>
+        </div>
+        <div class="cs_cta_right">
+          <a href={routes.nosotros} class="cs_btn cs_style_1 cs_color_3">
+            <span>{copy.ctaBtn}</span>
+            <i class="fa-solid fa-angles-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="cs_cta_shape"></div>
+  </section>
+
+  <!-- Start About Section -->
+  <section class="cs_about cs_style_1 position-relative">
+    <div class="cs_height_120 cs_height_lg_80"></div>
+    <div class="container">
+      <div class="row align-items-center cs_gap_y_40">
+        <div class="col-lg-6">
+          <div class="cs_about_thumb">
+            <div class="cs_about_thumb_1">
+              <img src="/img/about_img_1.jpg" alt={copy.aboutImg1Alt} />
+              <a
+                href="https://www.youtube.com/embed/msr1nmDIbOw?si=O5wCkBIyNSmpWFuN"
+                class="cs_about_player_btn cs_video_open"
+              >
+                <span class="cs_player_btn cs_center">
+                  <span></span>
+                </span>
+                <span class="cs_about_play_btn_text">{t("common.howWeWork")}</span>
+              </a>
+            </div>
+            <div class="cs_about_thumb_2">
+              <img src="/img/about_img_2.jpg" alt={copy.aboutImg2Alt} />
+              <img
+                src="/img/icons/about_shape_1.png"
+                alt=""
+                class="cs_about_thumb_shape_2"
+              />
+            </div>
+            <div class="cs_experience_box cs_center">
+              <p class="cs_experience_box_number">Evostem</p>
+            </div>
+          </div>
+        </div>
+        <div
+          class="col-lg-6 wow fadeInRight"
+          data-wow-duration="0.9s"
+          data-wow-delay="0.25s"
+        >
+          <div class="cs_about_content">
+            <div class="cs_section_heading cs_style_1">
+              <p class="cs_section_subtitle cs_accent_color">
+                <span class="cs_shape_left"></span>
+                {copy.aboutSubtitle}
+              </p>
+              <h2 class="cs_section_title">{copy.aboutTitle}</h2>
+            </div>
+            <p class="cs_about_text">{copy.aboutText}</p>
+            <div class="row cs_gap_y_30">
+              <div class="col-sm-6">
+                <div class="cs_iconbox cs_style_1">
+                  <div class="cs_iconbox_head">
+                    <div class="cs_iconbox_icon cs_center">
+                      <img src="/img/icons/about_icon_1.png" alt="" />
+                    </div>
+                    <h3 class="cs_iconbox_title m-0">{copy.about1Title}</h3>
+                  </div>
+                  <p class="cs_iconbox_subtitle mb-0">{copy.about1Text}</p>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="cs_iconbox cs_style_1">
+                  <div class="cs_iconbox_head">
+                    <div class="cs_iconbox_icon cs_center">
+                      <img src="/img/icons/about_icon_2.png" alt="" />
+                    </div>
+                    <h3 class="cs_iconbox_title m-0">{copy.about2Title}</h3>
+                  </div>
+                  <p class="cs_iconbox_subtitle mb-0">{copy.about2Text}</p>
+                </div>
+              </div>
+            </div>
+            <div class="cs_about_iconbox">
+              <div class="cs_about_iconbox_icon cs_center">
+                <i class="fa-regular fa-circle-check"></i>
+              </div>
+              <p class="cs_about_iconbox_subtitle">
+                {copy.aboutNote} <a href={routes.nosotros}>{copy.aboutNoteLink}</a>
+              </p>
+            </div>
+            <a href={routes.nosotros} class="cs_btn cs_style_1 cs_color_1">
+              <span>{t("common.learnMore")}</span>
+              <i class="fa-solid fa-angles-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cs_section_img">
+      <img src="/img/about_section_img_1.png" alt="" />
+    </div>
+    <div class="cs_height_120 cs_height_lg_80"></div>
+  </section>
+
+  <!-- Start Counter -->
+  <div class="cs_counter_area cs_gray_bg">
+    <div class="container">
+      <div class="cs_counter_content cs_blue_bg">
+        <div class="cs_counter_1_wrap text-center">
+          <h2
+            class="cs_section_title"
+            style="color: #fff; margin-bottom: 20px;"
+          >
+            {copy.quote}
+          </h2>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Start Service Section -->
+  <section class="cs_gray_bg">
+    <div class="cs_height_110 cs_height_lg_70"></div>
+    <div class="container">
+      <div class="cs_section_heading cs_style_1 cs_type_1">
+        <div class="cs_section_heading_left">
+          <p
+            class="cs_section_subtitle cs_accent_color wow fadeInLeft"
+            data-wow-duration="0.9s"
+            data-wow-delay="0.25s"
+          >
+            <span class="cs_shape_left"></span>
+            {copy.servicesSubtitle}
+          </p>
+          <h2 class="cs_section_title">{copy.servicesTitle}</h2>
+        </div>
+        <div class="cs_section_heading_right">{copy.servicesText}</div>
+      </div>
+
+      <div class="cs_height_50 cs_height_lg_50"></div>
+
+      <div class="row cs_row_gap_30 cs_gap_y_30">
+        {
+          copy.services.map((service, i) => (
+            <div class="col-xl-3 col-lg-4 col-sm-6">
+              <div
+                class:list={[
+                  "cs_iconbox cs_style_2 cs_radius_15",
+                  { cs_hover_layer_2: i === 0 },
+                ]}
+              >
+                <div
+                  class="cs_iconbox_overlay cs_bg_filed"
+                  data-src={service.bg}
+                />
+                <div class="cs_iconbox_shape" />
+                <div class="cs_iconbox_header d-flex align-items-center justify-content-between">
+                  <div class="cs_iconbox_icon cs_center">
+                    <img src={service.icon} alt={service.alt} />
+                  </div>
+                  <h3 class="iconbox_index">{pad(i + 1)}</h3>
+                </div>
+                <h3 class="cs_iconbox_title">
+                  <a href={routes.servicios}>{service.title}</a>
+                </h3>
+                <p class="cs_iconbox_subtitle m-0">{service.text}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="cs_service_footer">
+        <div class="cs_service_footer_icon">
+          <img src="/img/icons/service_footer_icon_1.png" alt="" />
+        </div>
+        <div class="cs_service_footer_text cs_medium">
+          {copy.servicesFooter1}<br />
+          {copy.servicesFooter2}
+          <a href={routes.servicios}>
+            {copy.servicesFooterLink}
+            <span><i class="fa-solid fa-angles-right"></i></span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="cs_height_120 cs_height_lg_80"></div>
+  </section>
+
+  <!-- Team -->
+  <TeamSlider />
+
+  <!-- Start Projects Section -->
+  <section class="cs_tabs">
+    <div class="cs_height_110 cs_height_lg_70"></div>
+    <div class="container">
+      <div class="cs_section_heading cs_style_1 cs_type_1">
+        <div class="cs_section_heading_left">
+          <p
+            class="cs_section_subtitle cs_accent_color wow fadeInLeft"
+            data-wow-duration="0.9s"
+            data-wow-delay="0.25s"
+          >
+            <span class="cs_shape_left"></span>
+            {copy.projectsSubtitle}
+          </p>
+          <h2 class="cs_section_title">{copy.projectsTitle}</h2>
+        </div>
+        <div class="cs_section_heading_right">
+          <p class="mb-0">{copy.projectsText}</p>
+          <ul class="cs_tab_links cs_style_3 cs_mp_0">
+            {
+              tabs.map((tab, i) => (
+                <li class={i === 0 ? "active" : undefined}>
+                  <a href={`#${tab.id}`}>{tab.label}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+
+      <div class="cs_height_50 cs_height_lg_50"></div>
+    </div>
+
+    <div class="cs_tab_body">
+      {
+        tabs.map((tab, i) => (
+          <div
+            class:list={["container-fluide cs_tab", { active: i === 0 }]}
+            id={tab.id}
+          >
+            <div class="row cs_gap_y_30">
+              {tab.items.map((item, j) => (
+                <div class="col-lg-4">
+                  <div class="cs_card cs_style_1">
+                    <a href="#" class="cs_card_thumbnail d-block">
+                      {item.img && (
+                        <Image
+                          src={item.img}
+                          alt={copy.projectImgAlt}
+                          class="w-100"
+                        />
+                      )}
+                    </a>
+                    <div class="cs_card_info_wrapper">
+                      <div class="cs_card_text">
+                        <h3 class="cs_card_title">
+                          <a href="#">{item.title}</a>
+                        </h3>
+                        <p class="cs_card_subtitle mb-0">{item.text}</p>
+                      </div>
+                      <div class="cs_card_index cs_center rounded-circle">
+                        {pad(j + 1)}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="cs_height_90 cs_height_lg_50"></div>
+    <hr />
+  </section>
+
+  <!-- Start CTA Section -->
+  <section
+    class="cs_cta cs_style_2 cs_blue_bg cs_bg_filed cs_center"
+    data-src="/img/cta_bg_1.jpeg"
+  >
+    <div class="container">
+      <div class="row align-items-center cs_gap_y_40">
+        <div class="col-lg-6">
+          <!-- Espacio para video si en el futuro se activa -->
+        </div>
+
+        <div class="col-lg-6">
+          <div class="cs_cta_text">
+            <div class="cs_section_heading cs_style_1">
+              <p class="cs_section_subtitle cs_accent_color">
+                <span class="cs_shape_left"></span>{copy.cta2Subtitle}
+              </p>
+
+              <h2 class="cs_section_title cs_white_color">{copy.cta2Title}</h2>
+
+              <p class="cs_cta_subtitle cs_white_color">{copy.cta2Text}</p>
+
+              <a href={routes.contacto} class="cs_btn cs_style_1 cs_color_3">
+                <span>{copy.cta2Btn}</span>
+                <i class="fa-solid fa-angles-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cs_cta_shape position-absolute"></div>
+    </div>
+  </section>
+
+  <FormContact />
+
+  <!-- Start Blog Section -->
+  <BlogSlider />
+</Layout>

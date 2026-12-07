@@ -1,0 +1,233 @@
+---
+import { Image } from "astro:assets";
+import { getLangFromUrl, getRoutes } from "@/config/routes";
+import Layout from "@/layouts/Layout.astro";
+import TeamSlider from "@/components/TeamSlider.astro";
+import { useTranslations } from "@/i18n/ui";
+import aboutHero from "@/assets/img/about_hero.jpg";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const routes = getRoutes(lang);
+
+const copy = {
+  es: {
+    title: "Quiénes Somos",
+    metaDescription:
+      "Conoce más sobre Evostem Theranostics y nuestro compromiso con la investigación y la innovación en terapias avanzadas.",
+    heroImgAlt: "Sobre nosotros",
+    heroSubtitle: "Sobre Nosotros",
+    heroTitle:
+      "Comprometidos con la Investigación Biomédica y la Innovación Tecnológica",
+    heroParagraphs: [
+      "Evostem Research Group es un equipo especializado en investigación biomédica, desarrollo de tecnologías diagnósticas y estudio de nuevas estrategias terapéuticas. Nuestro trabajo integra biología molecular, análisis genético y modelos experimentales avanzados para abordar enfermedades complejas desde una perspectiva científica y multidisciplinar.",
+      "Desde nuestra fundación en 2010, hemos centrado nuestros esfuerzos en impulsar proyectos que permitan trasladar el conocimiento generado en el laboratorio al entorno clínico. Colaboramos con universidades, centros de investigación y entidades sanitarias para desarrollar soluciones aplicables a la detección temprana de enfermedades, la identificación de biomarcadores y el diseño de terapias más eficaces.",
+      "Nuestro compromiso es claro: avanzar en el conocimiento científico y generar herramientas que aporten valor real al sector sanitario. Cada proyecto se desarrolla bajo estándares rigurosos de investigación, con el objetivo de contribuir al progreso de la biomedicina y mejorar la capacidad diagnóstica y terapéutica disponible hoy en día.",
+    ],
+    labImgAlt: "Laboratorio de investigación Evostem",
+    teamImgAlt: "Equipo de investigación",
+    aboutSubtitle: "SOBRE NOSOTROS",
+    aboutTitle: "Más de una década investigando para avanzar en salud.",
+    aboutText:
+      "Evostem Research Group es un equipo dedicado a la investigación biomédica y al desarrollo de soluciones científicas aplicables al diagnóstico y tratamiento de enfermedades. Nuestro trabajo se centra en trasladar los avances del laboratorio al ámbito clínico mediante proyectos de alto rigor científico.",
+    box1Title: "Investigación Aplicada",
+    box1Text:
+      "Proyectos centrados en desarrollar tecnologías diagnósticas y terapéuticas basadas en evidencia científica.",
+    box2Title: "Equipo Multidisciplinar",
+    box2Text:
+      "Especialistas en biomedicina, genética, biotecnología y análisis clínico trabajando de forma integrada.",
+    note: "Conoce cómo transformamos la investigación en soluciones reales para el progreso científico",
+    noteLink: "LEER MÁS +",
+  },
+  en: {
+    title: "About Us",
+    metaDescription:
+      "Learn more about Evostem Theranostics and our commitment to research and innovation in advanced therapies.",
+    heroImgAlt: "About us",
+    heroSubtitle: "About Us",
+    heroTitle: "Committed to Biomedical Research and Technological Innovation",
+    heroParagraphs: [
+      "Evostem Research Group is a team specialising in biomedical research, the development of diagnostic technologies and the study of new therapeutic strategies. Our work brings together molecular biology, genetic analysis and advanced experimental models to tackle complex diseases from a scientific, multidisciplinary perspective.",
+      "Since our founding in 2010, we have focused our efforts on driving projects that bring knowledge generated in the laboratory into clinical practice. We work with universities, research centres and healthcare organisations to develop solutions for the early detection of disease, the identification of biomarkers and the design of more effective therapies.",
+      "Our commitment is clear: to advance scientific knowledge and create tools that bring real value to the healthcare sector. Every project is carried out to rigorous research standards, with the aim of contributing to the progress of biomedicine and improving the diagnostic and therapeutic capabilities available today.",
+    ],
+    labImgAlt: "Evostem research laboratory",
+    teamImgAlt: "Research team",
+    aboutSubtitle: "ABOUT US",
+    aboutTitle: "Over a decade of research to advance health.",
+    aboutText:
+      "Evostem Research Group is a team dedicated to biomedical research and to developing scientific solutions for the diagnosis and treatment of disease. Our work focuses on bringing laboratory advances into the clinic through projects of the highest scientific rigour.",
+    box1Title: "Applied Research",
+    box1Text:
+      "Projects focused on developing evidence-based diagnostic and therapeutic technologies.",
+    box2Title: "Multidisciplinary Team",
+    box2Text:
+      "Specialists in biomedicine, genetics, biotechnology and clinical analysis working together.",
+    note: "See how we turn research into real solutions for scientific progress",
+    noteLink: "READ MORE +",
+  },
+}[lang];
+---
+
+<Layout title={copy.title} description={copy.metaDescription}>
+  <!-- Start Page Heading -->
+  <section
+    class="cs_page_heading cs_bg_filed cs_center"
+    data-src="/img/page_heading_bg.jpg"
+  >
+    <div class="container">
+      <h1 class="cs_page_title text-white">{copy.title}</h1>
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item text-white">
+          <a href={routes.home}>{t("nav.home")}</a>
+        </li>
+        <li class="breadcrumb-item active text-white">{copy.title}</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- About Us Hero -->
+  <section
+    class="cs_about_section cs_style_1 cs_gray_bg cs_bg_filed position-relative wow fadeInRight"
+    data-wow-duration="0.9s"
+    data-wow-delay="0.25s"
+  >
+    <div class="cs_height_150 cs_height_lg_100"></div>
+    <div class="container">
+      <div class="row cs_gap_y_40">
+        <div class="col-lg-6">
+          <div
+            class="cs_about_image cs_box_shadow_1 cs_round_10 cs_overflow_hidden"
+          >
+            <Image src={aboutHero} alt={copy.heroImgAlt} />
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="cs_about_content">
+            <div class="cs_section_heading cs_style_1">
+              <p class="cs_section_subtitle">{copy.heroSubtitle}</p>
+              <h2 class="cs_section_title">{copy.heroTitle}</h2>
+            </div>
+
+            <div class="cs_height_30"></div>
+
+            {
+              copy.heroParagraphs.map((text, i) => (
+                <>
+                  {i > 0 && <div class="cs_height_20" />}
+                  <p>{text}</p>
+                </>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cs_height_150 cs_height_lg_100"></div>
+  </section>
+
+  <!-- About Us -->
+  <section class="cs_about cs_style_1 position-relative">
+    <div class="cs_height_120 cs_height_lg_80"></div>
+    <div class="container">
+      <div class="row align-items-center cs_gap_y_40">
+        <div class="col-lg-6">
+          <div class="cs_about_thumb">
+            <div class="cs_about_thumb_1">
+              <img src="/img/about_img_1.jpg" alt={copy.labImgAlt} />
+              <a
+                href="https://www.youtube.com/embed/msr1nmDIbOw?si=O5wCkBIyNSmpWFuN"
+                class="cs_about_player_btn cs_video_open"
+              >
+                <span class="cs_player_btn cs_center"><span></span></span>
+                <span class="cs_about_play_btn_text">{t("common.howWeWork")}</span>
+              </a>
+            </div>
+
+            <div class="cs_about_thumb_2">
+              <img src="/img/about_img_2.jpg" alt={copy.teamImgAlt} />
+              <img
+                src="/img/icons/about_shape_1.png"
+                alt=""
+                class="cs_about_thumb_shape_2"
+              />
+            </div>
+
+            <div class="cs_experience_box cs_center">
+              <p class="cs_experience_box_number">Evostem</p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="col-lg-6 wow fadeInRight"
+          data-wow-duration="0.9s"
+          data-wow-delay="0.25s"
+        >
+          <div class="cs_about_content">
+            <div class="cs_section_heading cs_style_1">
+              <p class="cs_section_subtitle cs_accent_color">
+                <span class="cs_shape_left"></span>
+                {copy.aboutSubtitle}
+              </p>
+              <h2 class="cs_section_title">{copy.aboutTitle}</h2>
+            </div>
+
+            <p class="cs_about_text">{copy.aboutText}</p>
+
+            <div class="row cs_gap_y_30">
+              <div class="col-sm-6">
+                <div class="cs_iconbox cs_style_1">
+                  <div class="cs_iconbox_head">
+                    <div class="cs_iconbox_icon cs_center">
+                      <img src="/img/icons/about_icon_1.png" alt="" />
+                    </div>
+                    <h3 class="cs_iconbox_title m-0">{copy.box1Title}</h3>
+                  </div>
+                  <p class="cs_iconbox_subtitle mb-0">{copy.box1Text}</p>
+                </div>
+              </div>
+
+              <div class="col-sm-6">
+                <div class="cs_iconbox cs_style_1">
+                  <div class="cs_iconbox_head">
+                    <div class="cs_iconbox_icon cs_center">
+                      <img src="/img/icons/about_icon_2.png" alt="" />
+                    </div>
+                    <h3 class="cs_iconbox_title m-0">{copy.box2Title}</h3>
+                  </div>
+                  <p class="cs_iconbox_subtitle mb-0">{copy.box2Text}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="cs_about_iconbox">
+              <div class="cs_about_iconbox_icon cs_center">
+                <i class="fa-regular fa-circle-check"></i>
+              </div>
+              <p class="cs_about_iconbox_subtitle">
+                {copy.note}
+                <a href="#">{copy.noteLink}</a>
+              </p>
+            </div>
+
+            <a href={routes.contacto} class="cs_btn cs_style_1 cs_color_1">
+              <span>{t("common.learnMore")}</span>
+              <i class="fa-solid fa-angles-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs_section_img">
+      <img src="/img/about_section_img_1.png" alt="" />
+    </div>
+
+    <div class="cs_height_120 cs_height_lg_80"></div>
+  </section>
+
+  <!-- Team -->
+  <TeamSlider />
+</Layout>

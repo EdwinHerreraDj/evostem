@@ -1,0 +1,42 @@
+---
+import { getLangFromUrl, getRoutes } from "@/config/routes";
+import Layout from "@/layouts/Layout.astro";
+import BlogSlider from "@/components/BlogSlider.astro";
+import { useTranslations } from "@/i18n/ui";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const routes = getRoutes(lang);
+
+const copy = {
+  es: {
+    title: "Prensa",
+    metaDescription:
+      "Noticias, artículos y publicaciones de Evostem Theranostics sobre investigación e innovación en terapias avanzadas.",
+  },
+  en: {
+    title: "Press",
+    metaDescription:
+      "News, articles and publications from Evostem Theranostics on research and innovation in advanced therapies.",
+  },
+}[lang];
+---
+
+<Layout title={copy.title} description={copy.metaDescription}>
+  <section
+    class="cs_page_heading cs_bg_filed cs_center"
+    data-src="/img/prensa.jpg"
+  >
+    <div class="container">
+      <h1 class="cs_page_title text-white">{copy.title}</h1>
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item text-white">
+          <a href={routes.home}>{t("nav.home")}</a>
+        </li>
+        <li class="breadcrumb-item active text-white">{copy.title}</li>
+      </ol>
+    </div>
+  </section>
+
+  <BlogSlider />
+</Layout>
