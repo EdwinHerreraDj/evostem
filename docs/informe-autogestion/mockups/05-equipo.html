@@ -1,0 +1,24 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="panel.css">
+<style>.drawer{position:absolute;top:68px;right:0;bottom:0;width:420px;background:#fff;border-left:1px solid var(--line);box-shadow:-20px 0 40px rgba(0,0,0,.08);padding:24px}.drawer h2{font-size:18px;font-weight:600;margin-bottom:18px}
+.up{display:flex;gap:16px;align-items:center;margin-bottom:18px}.up img{width:88px;height:88px;border-radius:50%;object-fit:cover}.up .btn{height:34px;font-size:13px}</style>
+<script>window.SCREEN={active:"equipo",crumb:"<b>Equipo</b>"}</script></head><body>
+<div class="main" style="position:relative"><div class="top"></div><div class="content" style="padding-right:448px">
+ <div class="page-head"><div><h1>Equipo</h1><p>Arrastra para cambiar el orden en que aparecen en la web.</p></div><div class="actions"><span class="btn primary">＋ Añadir miembro</span></div></div>
+ <div class="card" style="padding:0;overflow:hidden"><table>
+  <tr><th></th><th>Miembro</th><th>Cargo (ES / EN)</th><th>Visible</th><th></th></tr>
+  <tr><td class="drag">⋮⋮</td><td><div style="display:flex;gap:12px;align-items:center"><img class="thumb round" src="../../../src/assets/img/team/team_5.jpg"><b style="font-weight:500">Dr. Juan Antonio Marchal Corrales</b></div></td><td>Médico / Physician</td><td><span class="switch"></span></td><td class="row-actions"><b>Editar</b></td></tr>
+  <tr><td class="drag">⋮⋮</td><td><div style="display:flex;gap:12px;align-items:center"><img class="thumb round" src="../../../src/assets/img/team/team_2.jpg"><b style="font-weight:500">Dr. Francisco Gabriel Ortega Sanchez</b></div></td><td>Bioquímico / Biochemist</td><td><span class="switch"></span></td><td class="row-actions"><b>Editar</b></td></tr>
+  <tr><td class="drag">⋮⋮</td><td><div style="display:flex;gap:12px;align-items:center"><img class="thumb round" src="../../../src/assets/img/team/team_3.jpg"><b style="font-weight:500">Dr. Karim Benabdellah</b></div></td><td>Biólogo / Biologist</td><td><span class="switch"></span></td><td class="row-actions"><b>Editar</b></td></tr>
+  <tr><td class="drag">⋮⋮</td><td><div style="display:flex;gap:12px;align-items:center"><img class="thumb round" src="../../../src/assets/img/team/team_4.jpg"><b style="font-weight:500">Dra. María Teresa Valero Griñán</b></div></td><td>Farmacéutica / Pharmacist</td><td><span class="switch"></span></td><td class="row-actions"><b>Editar</b></td></tr>
+  <tr><td class="drag">⋮⋮</td><td><div style="display:flex;gap:12px;align-items:center"><img class="thumb round" src="../../../src/assets/img/team/team_6.jpg"><b style="font-weight:500">Dr. Sergio Manuel Granados Principal</b></div></td><td>Farmacéutico / Pharmacist</td><td><span class="switch"></span></td><td class="row-actions"><b>Editar</b></td></tr>
+  <tr style="background:#f5f5fb"><td class="drag">⋮⋮</td><td><div style="display:flex;gap:12px;align-items:center"><img class="thumb round" src="../../../src/assets/img/team/team_7.jpg"><b style="font-weight:500">Dr. Pedro José Real Luna</b></div></td><td>Químico / Chemist</td><td><span class="switch"></span></td><td class="row-actions"><b>Editando…</b></td></tr>
+ </table></div>
+</div>
+<div class="drawer"><h2>Editar miembro</h2>
+ <div class="up"><img src="../../../src/assets/img/team/team_7.jpg"><div><span class="btn">⇪ Cambiar foto</span><div class="hint">JPG o PNG · se optimiza automáticamente</div></div></div>
+ <div class="field"><label class="f">Nombre</label><div class="input">Dr. Pedro José</div></div>
+ <div class="field"><label class="f">Apellidos</label><div class="input">Real Luna</div></div>
+ <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px"><div class="field"><label class="f">Cargo · ES</label><div class="input">Químico</div></div><div class="field"><label class="f">Cargo · EN</label><div class="input focus">Chemist|</div></div></div>
+ <div class="field"><label class="f">Mostrar en</label><div class="input">☑ Inicio &nbsp;&nbsp; ☑ Quiénes somos &nbsp;&nbsp; ☐ Equipo</div></div>
+ <div style="display:flex;gap:10px;margin-top:8px"><span class="btn">Cancelar</span><span class="btn primary" style="flex:1;justify-content:center">Guardar y publicar</span></div>
+</div></div><script src="shell.js"></script></body></html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Informe: web autogestionable · Evostem Theranostics</title>
+<style>
+  @font-face { font-family: Poppins; src: url(../../public/fonts/poppins/Poppins-Regular.ttf); font-weight: 400; }
+  @font-face { font-family: Poppins; src: url(../../public/fonts/poppins/Poppins-Medium.ttf); font-weight: 500; }
+  @font-face { font-family: Poppins; src: url(../../public/fonts/poppins/Poppins-SemiBold.ttf); font-weight: 600; }
+  @font-face { font-family: Poppins; src: url(../../public/fonts/poppins/Poppins-Bold.ttf); font-weight: 700; }
+  @page { size: A4; margin: 16mm 15mm 18mm; }
+  :root { --accent: #63658d; --blue: #3a4877; --muted: #5f6675; --line: #e3e7ee; }
+  * { box-sizing: border-box; }
+  body { font-family: Poppins, system-ui, sans-serif; color: #1f2430; font-size: 10.5pt; line-height: 1.6; margin: 0; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+
+  .cover { height: 258mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover img.logo { height: 56px; }
+  .cover .band { background: linear-gradient(135deg, var(--blue), var(--accent)); color: #fff; border-radius: 14px; padding: 36px 34px; }
+  .cover .kicker { text-transform: uppercase; letter-spacing: .12em; font-size: 9pt; opacity: .8; }
+  .cover h1 { font-size: 30pt; line-height: 1.15; margin: 10px 0 14px; font-weight: 700; }
+  .cover p { font-size: 12pt; opacity: .92; margin: 0; max-width: 140mm; }
+  .cover .hero-shot { width: 100%; max-height: 112mm; object-fit: cover; object-position: top; border-radius: 10px; box-shadow: 0 14px 40px rgba(30,40,80,.22); }
+  .cover .meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 9.5pt; border-top: 1px solid var(--line); padding-top: 10px; }
+
+  h2 { font-size: 17pt; color: var(--blue); margin: 0 0 6px; }
+  h2 + .lead { color: var(--muted); margin: 0 0 18px; }
+  h3 { font-size: 12pt; margin: 12px 0 6px; color: #1f2430; }
+  .num { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 10pt; font-weight: 600; margin-right: 8px; vertical-align: 2px; }
+
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 10px 0 12px; }
+  .kpis div { border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .kpis b { display: block; font-size: 18pt; color: var(--accent); line-height: 1.1; }
+  .kpis span { font-size: 9pt; color: var(--muted); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 9.3pt; line-height: 1.45; }
+  th { text-align: left; background: #f3f4f9; color: var(--blue); padding: 8px 10px; font-weight: 600; }
+  td { padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .ok { color: #1f9d6b; font-weight: 600; white-space: nowrap; }
+
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
+  .steps div { background: #f6f7fb; border-radius: 10px; padding: 12px; font-size: 9.5pt; }
+  .steps b { display: block; color: var(--accent); font-size: 10pt; margin-bottom: 2px; }
+
+  figure { margin: 0 0 14px; break-inside: avoid; }
+  figure img { width: auto; max-width: 100%; max-height: 103mm; margin: 0 auto; border-radius: 8px; border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(30,40,80,.10); display: block; }
+  figcaption { font-size: 9pt; color: var(--muted); margin-top: 6px; }
+  figcaption b { color: #1f2430; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .two figure img { max-height: none; width: 100%; }
+  figcaption { text-align: center; }
+
+  .callout { border-left: 4px solid var(--accent); background: #f6f7fb; padding: 12px 16px; border-radius: 0 10px 10px 0; margin: 16px 0; }
+  ul.check { padding-left: 0; list-style: none; }
+  ul.check li { padding-left: 22px; position: relative; margin-bottom: 6px; }
+  ul.check li::before { content: "✓"; position: absolute; left: 0; color: #1f9d6b; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- Portada -->
+<section class="page cover">
+  <img class="logo" src="../../public/img/logo.jpg" alt="Evostem Theranostics" />
+  <div class="band">
+    <div class="kicker">Informe de funcionalidad</div>
+    <h1>Una web autogestionable para Evostem Theranostics</h1>
+    <p>Todo el contenido de la web (textos, imágenes, equipo, noticias e idiomas) se gestiona desde un panel propio, sin necesidad de conocimientos técnicos.</p>
+  </div>
+  <img class="hero-shot" src="capturas/panel-02-escritorio.png" alt="Escritorio del panel de gestión" />
+  <div class="meta"><span>evostem.es</span><span>Diciembre 2026</span></div>
+</section>
+
+<!-- Resumen -->
+<section class="page">
+  <h2>Resumen</h2>
+  <p class="lead">El equipo de Evostem puede mantener su web al día por sí mismo, en español y en inglés.</p>
+
+  <p>La nueva web de Evostem Theranostics se divide en dos partes:</p>
+  <ul class="check">
+    <li><b>La web pública</b> (evostem.es), rápida y optimizada, disponible en <b>español e inglés</b> con selector de idioma.</li>
+    <li><b>El panel de gestión</b>, un área privada con usuario y contraseña desde la que se edita todo lo que aparece en la web.</li>
+  </ul>
+
+  <div class="kpis">
+    <div><b>2</b><span>idiomas: español e inglés</span></div>
+    <div><b>100%</b><span>de los textos editables</span></div>
+    <div><b>0</b><span>líneas de código para editar</span></div>
+    <div><b>1</b><span>panel único para todo</span></div>
+  </div>
+
+  <h3>¿Qué se puede gestionar?</h3>
+  <table>
+    <tr><th style="width:28%">Contenido</th><th>Qué permite hacer el panel</th><th style="width:14%">Estado</th></tr>
+    <tr><td><b>Páginas</b></td><td>Editar los textos, botones, enlaces e imágenes de Inicio, Quiénes somos, Prensa y Contacto, sección a sección, con vista previa.</td><td class="ok">✓ Editable</td></tr>
+    <tr><td><b>Idiomas</b></td><td>Editar cada texto en español e inglés lado a lado y ver qué queda pendiente de traducir.</td><td class="ok">✓ Editable</td></tr>
+    <tr><td><b>Equipo</b></td><td>Añadir, editar, ocultar y reordenar miembros. Cambiar fotos y cargos en ambos idiomas.</td><td class="ok">✓ Editable</td></tr>
+    <tr><td><b>Prensa y noticias</b></td><td>Crear y publicar noticias con editor de texto, imagen destacada y categoría. Aparecen en Prensa, en el blog de Inicio y en el pie de página.</td><td class="ok">✓ Editable</td></tr>
+    <tr><td><b>Biblioteca de medios</b></td><td>Subir imágenes, vídeos y documentos arrastrándolos. Las imágenes se optimizan automáticamente.</td><td class="ok">✓ Editable</td></tr>
+    <tr><td><b>Datos de contacto</b></td><td>Horario, dirección, teléfono y redes sociales del pie de página.</td><td class="ok">✓ Editable</td></tr>
+    <tr><td><b>Mensajes</b></td><td>Consultar las solicitudes enviadas desde el formulario de contacto.</td><td class="ok">✓ Incluido</td></tr>
+  </table>
+
+  <h3>Cómo se edita un contenido</h3>
+  <div class="steps">
+    <div><b>1. Entrar</b>Acceso al panel con usuario y contraseña.</div>
+    <div><b>2. Elegir</b>Página, noticia, miembro del equipo o imagen.</div>
+    <div><b>3. Editar</b>Cambiar el texto en ES y EN con vista previa.</div>
+    <div><b>4. Publicar</b>Un clic y el cambio aparece en la web.</div>
+  </div>
+</section>
+
+<!-- Panel 1 -->
+<section class="page">
+  <h2><span class="num">1</span>Acceso y escritorio</h2>
+  <p class="lead">Entrada segura y una vista general del contenido de la web.</p>
+  <figure>
+    <img src="capturas/panel-01-acceso.png" alt="Acceso al panel" />
+    <figcaption><b>Acceso al panel de gestión.</b> Cada editor entra con su propia cuenta.</figcaption>
+  </figure>
+  <figure>
+    <img src="capturas/panel-02-escritorio.png" alt="Escritorio" />
+    <figcaption><b>Escritorio.</b> Resumen de páginas, equipo, noticias y mensajes; últimos cambios y accesos rápidos.</figcaption>
+  </figure>
+</section>
+
+<!-- Panel 2 -->
+<section class="page">
+  <h2><span class="num">2</span>Edición de páginas e idiomas</h2>
+  <p class="lead">Cada sección de la web se edita con formularios sencillos y vista previa.</p>
+  <figure>
+    <img src="capturas/panel-03-editar-inicio.png" alt="Editor de la página de inicio" />
+    <figcaption><b>Editor de páginas.</b> La portada de Inicio dividida en secciones: título, texto, botones y vídeo de fondo, con vista previa.</figcaption>
+  </figure>
+  <figure>
+    <img src="capturas/panel-04-traducciones.png" alt="Traducciones" />
+    <figcaption><b>Idiomas y traducciones.</b> Español e inglés lado a lado, con el estado de cada texto.</figcaption>
+  </figure>
+</section>
+
+<!-- Panel 3 -->
+<section class="page">
+  <h2><span class="num">3</span>Equipo, noticias y medios</h2>
+  <p class="lead">Los contenidos que más cambian se gestionan en secciones propias.</p>
+  <figure>
+    <img src="capturas/panel-05-equipo.png" alt="Gestión del equipo" />
+    <figcaption><b>Equipo.</b> Alta, edición, orden y visibilidad de cada miembro, con su cargo en ambos idiomas.</figcaption>
+  </figure>
+  <figure>
+    <img src="capturas/panel-06-prensa.png" alt="Editor de noticias" />
+    <figcaption><b>Prensa y noticias.</b> Editor con formato, imagen destacada, categoría y estado de publicación.</figcaption>
+  </figure>
+</section>
+
+<section class="page">
+  <figure>
+    <img src="capturas/panel-07-medios.png" alt="Biblioteca de medios" />
+    <figcaption><b>Biblioteca de medios.</b> Las imágenes se suben arrastrándolas y se optimizan para la web.</figcaption>
+  </figure>
+
+  <h2 style="margin-top:22px"><span class="num">4</span>Resultado en la web pública</h2>
+  <p class="lead">Lo publicado desde el panel se ve en evostem.es, en el idioma que elija el visitante.</p>
+  <div class="two">
+    <figure>
+      <img src="capturas/web-es-inicio.png" alt="Web en español" />
+      <figcaption><b>Versión en español</b> (evostem.es)</figcaption>
+    </figure>
+    <figure>
+      <img src="capturas/web-en-inicio.png" alt="Web en inglés" />
+      <figcaption><b>Versión en inglés</b> (evostem.es/en/)</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="page">
+  <div class="two">
+    <figure>
+      <img src="capturas/web-en-about.png" alt="About us en inglés" />
+      <figcaption><b>About us.</b> Cada página tiene su versión traducida y su propia dirección.</figcaption>
+    </figure>
+    <figure>
+      <img src="capturas/web-portatil-1366.png" alt="Web en portátil" />
+      <figcaption><b>Adaptada a cualquier pantalla.</b> Vista en un portátil de 1366 px.</figcaption>
+    </figure>
+  </div>
+
+  <h2 style="margin-top:20px">Ventajas para Evostem</h2>
+  <ul class="check">
+    <li><b>Autonomía:</b> el equipo publica noticias y actualiza textos sin depender de un desarrollador.</li>
+    <li><b>Presencia internacional:</b> todo el contenido está en español e inglés y se gestiona desde el mismo sitio.</li>
+    <li><b>Siempre al día:</b> equipo, proyectos y prensa se actualizan en minutos.</li>
+    <li><b>Seguridad:</b> acceso privado con cuentas de editor y vista previa antes de publicar.</li>
+    <li><b>Rendimiento:</b> la web pública es estática y optimizada, carga rápido y se posiciona bien en buscadores.</li>
+  </ul>
+
+  <div class="callout">
+    <b>En resumen:</b> la web de Evostem Theranostics es autogestionable. Desde un único panel, y sin conocimientos técnicos, el equipo controla los textos, las imágenes, el equipo, las noticias y los dos idiomas del sitio.
+  </div>
+</section>
+
+</body>
+</html>

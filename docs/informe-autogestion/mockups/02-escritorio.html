@@ -1,0 +1,30 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="panel.css">
+<style>.stat b{font-size:28px;font-weight:600;display:block;margin:6px 0 2px}.stat small{color:var(--muted)}.stat .k{color:var(--muted);font-size:13px}
+.act li{list-style:none;display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:center}.act li:last-child{border:0}.act small{color:var(--muted);margin-left:auto;white-space:nowrap}
+.quick div{border:1px dashed #cfd4e0;border-radius:10px;padding:16px;text-align:center;color:var(--blue);font-weight:500}.quick div span{display:block;font-size:22px;margin-bottom:6px;color:var(--accent)}</style>
+<script>window.SCREEN={active:"dashboard",crumb:"<b>Escritorio</b>"}</script></head><body>
+<div class="main"><div class="top"></div><div class="content">
+ <div class="page-head"><div><h1>Hola, bienvenido de nuevo 👋</h1><p>Resumen del contenido de evostem.es</p></div><div class="actions"><span class="btn">⇄ Idiomas: ES · EN</span><span class="btn primary">＋ Nueva noticia</span></div></div>
+ <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:18px">
+  <div class="card stat"><span class="k">Páginas publicadas</span><b>8</b><small>4 en español · 4 en inglés</small></div>
+  <div class="card stat"><span class="k">Miembros del equipo</span><b>6</b><small>Visibles en Inicio y Quiénes somos</small></div>
+  <div class="card stat"><span class="k">Noticias de prensa</span><b>3</b><small>1 borrador pendiente</small></div>
+  <div class="card stat"><span class="k">Mensajes nuevos</span><b>5</b><small>Formulario de contacto</small></div>
+ </div>
+ <div class="grid" style="grid-template-columns:1.6fr 1fr">
+  <div class="card"><h3>Últimos cambios</h3><ul class="act">
+   <li><span class="avatar" style="width:30px;height:30px;font-size:11px">AM</span><div>Editó el texto principal de <b>Inicio</b> <span class="tag info">ES</span></div><small>hace 5 min</small></li>
+   <li><span class="avatar" style="width:30px;height:30px;font-size:11px">AM</span><div>Tradujo <b>Quiénes somos</b> al inglés <span class="tag info">EN</span></div><small>hace 22 min</small></li>
+   <li><span class="avatar" style="width:30px;height:30px;font-size:11px;background:#1f9d6b">MV</span><div>Publicó la noticia <b>Terapias Innovadoras en Oncología</b></div><small>ayer</small></li>
+   <li><span class="avatar" style="width:30px;height:30px;font-size:11px;background:#1f9d6b">MV</span><div>Actualizó la foto de <b>Dr. Pedro José Real Luna</b></div><small>ayer</small></li>
+   <li><span class="avatar" style="width:30px;height:30px;font-size:11px">AM</span><div>Cambió el horario en <b>Pie de página</b></div><small>hace 3 días</small></li>
+  </ul></div>
+  <div class="grid">
+   <div class="card"><h3>Accesos rápidos</h3><div class="grid quick" style="grid-template-columns:1fr 1fr;gap:12px">
+    <div><span>▤</span>Editar Inicio</div><div><span>◉</span>Añadir miembro</div><div><span>✎</span>Nueva noticia</div><div><span>▣</span>Subir imágenes</div></div></div>
+   <div class="card"><h3>Estado de traducciones</h3>
+    <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span>Español</span><span class="tag ok"><i class="dot"></i>100%</span></div>
+    <div style="display:flex;justify-content:space-between"><span>English</span><span class="tag ok"><i class="dot"></i>100%</span></div></div>
+  </div>
+ </div>
+</div></div><script src="shell.js"></script></body></html>
